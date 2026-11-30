@@ -2,7 +2,7 @@
 // snake_case en los campos para que coincidan exactamente con las columnas
 // que va a devolver Supabase el dia de la migracion (ver lib/data/client.ts).
 
-export type Rol = 'admin' | 'Profesor';
+export type Rol = 'admin' | 'profesor';
 export type Turno = 'Mañana' | 'Tarde';
 export type CicloInstitucional = 'Ciclo Basico' | 'Ciclo Superior' | 'Ciclo Orientado';
 export type EstadoTrayectoria = 'en curso' | 'aprobada' | 'vencida-perdida';
@@ -13,6 +13,9 @@ export type PersonaAutoriza = 'Padre' | 'Madre' | 'Tutor' | 'Otro' | null;
 
 export interface Personal {
   id: string;
+  // Vínculo con el login de Supabase Auth (se completa al crear la cuenta de acceso).
+  // Opcional para que los datos mock no necesiten incluirlo.
+  auth_user_id?: string | null;
   apellido: string;
   nombre: string;
   dni: string;
@@ -45,7 +48,7 @@ export interface Curso {
   id: string;
   agrupamiento: string;
   turno: Turno;
-  año_lectivo: number;
+  anio_lectivo: number;
 }
 
 export interface Matricula {
@@ -60,7 +63,7 @@ export interface Matricula {
 
 export interface Materia {
   id: string;
-  año_del_ciclo: number;
+  anio_del_ciclo: number;
   nombre: string;
   programa: number;
   contenidos: string | null;
@@ -85,7 +88,7 @@ export interface Trayectoria {
   fk_curso: string;
   area: string;
   ciclo_institucional: CicloInstitucional;
-  año_lectivo: number;
+  anio_lectivo: number;
   aprobado_fecha: string | null;
   estado: EstadoTrayectoria;
   anotaciones: string | null;
@@ -136,7 +139,7 @@ export interface DesempeñoDiarioPorMateria {
 
 export interface ControlSalidas {
   id: string;
-  fk_desempeño: string;
+  fk_desempeno: string;
   fk_alumno: string;
   salida_clase: string;
   motivo: MotivoSalida;
@@ -149,6 +152,8 @@ export interface ControlSalidas {
 export interface Actividad {
   id: string;
   fk_materia: string;
+  // Curso (y por lo tanto año lectivo) en el que se propone el TP.
+  fk_curso: string;
   nombre: string;
   contenidos: string | null;
   fecha_incorpora_actividad: string;
@@ -163,6 +168,14 @@ export interface EntregaActividad {
   fecha_aprobacion: string | null;
   cantidad_devoluciones: number;
   anotaciones: string | null;
+  // --- Registro de entrega (QR experimental) ---
+  // Fecha y hora (ISO) en que se generó el QR de esta entrega. null = no se generó QR.
+  qr_generado_en: string | null;
+  // Fecha y hora (ISO) de la PRIMERA entrega (escaneo o carga manual). Un segundo
+  // escaneo nunca debe pisar este valor.
+  fecha_entrega: string | null;
+  // Docente (FK a PERSONAL) que registró la entrega. null mientras esté pendiente.
+  fk_registrado_por: string | null;
 }
 
 export interface MensajePotencialPorCursoPorDia {

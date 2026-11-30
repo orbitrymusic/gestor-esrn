@@ -4,7 +4,7 @@ import type { ControlSalidas } from './types';
 export const CONTROL_SALIDAS: ControlSalidas[] = [
   {
     id: "CS1",
-    fk_desempeño: "D24",
+    fk_desempeno: "D24",
     fk_alumno: "A102",
     salida_clase: "13:40:00",
     motivo: "Baño",
@@ -15,7 +15,7 @@ export const CONTROL_SALIDAS: ControlSalidas[] = [
   },
   {
     id: "CS2",
-    fk_desempeño: "D215",
+    fk_desempeno: "D215",
     fk_alumno: "A303",
     salida_clase: "13:50:00",
     motivo: "Fotocopias",

@@ -4,7 +4,7 @@ import type { Materia } from './types';
 export const MATERIAS: Materia[] = [
   {
     id: "M1",
-    año_del_ciclo: 1,
+    anio_del_ciclo: 1,
     nombre: "Biologia",
     programa: 2026,
     contenidos: null,
@@ -15,7 +15,7 @@ export const MATERIAS: Materia[] = [
   },
   {
     id: "M2",
-    año_del_ciclo: 1,
+    anio_del_ciclo: 1,
     nombre: "TTC",
     programa: 2026,
     contenidos: null,
@@ -26,7 +26,7 @@ export const MATERIAS: Materia[] = [
   },
   {
     id: "M3",
-    año_del_ciclo: 2,
+    anio_del_ciclo: 2,
     nombre: "Quimica",
     programa: 2026,
     contenidos: null,
@@ -37,7 +37,7 @@ export const MATERIAS: Materia[] = [
   },
   {
     id: "M4",
-    año_del_ciclo: 2,
+    anio_del_ciclo: 2,
     nombre: "Fisica",
     programa: 2026,
     contenidos: null,
@@ -48,7 +48,7 @@ export const MATERIAS: Materia[] = [
   },
   {
     id: "M5",
-    año_del_ciclo: 2,
+    anio_del_ciclo: 2,
     nombre: "TMult.",
     programa: 2026,
     contenidos: null,
@@ -59,7 +59,7 @@ export const MATERIAS: Materia[] = [
   },
   {
     id: "M6",
-    año_del_ciclo: 3,
+    anio_del_ciclo: 3,
     nombre: "Biologia",
     programa: 2026,
     contenidos: null,
@@ -70,7 +70,7 @@ export const MATERIAS: Materia[] = [
   },
   {
     id: "M7",
-    año_del_ciclo: 3,
+    anio_del_ciclo: 3,
     nombre: "Taller PC",
     programa: 2026,
     contenidos: null,
@@ -81,7 +81,7 @@ export const MATERIAS: Materia[] = [
   },
   {
     id: "M8",
-    año_del_ciclo: 3,
+    anio_del_ciclo: 3,
     nombre: "Fisica",
     programa: 2026,
     contenidos: null,
@@ -92,7 +92,7 @@ export const MATERIAS: Materia[] = [
   },
   {
     id: "M9",
-    año_del_ciclo: 4,
+    anio_del_ciclo: 4,
     nombre: "Taller PC",
     programa: 2026,
     contenidos: null,
@@ -103,7 +103,7 @@ export const MATERIAS: Materia[] = [
   },
   {
     id: "M10",
-    año_del_ciclo: 4,
+    anio_del_ciclo: 4,
     nombre: "Quimica",
     programa: 2026,
     contenidos: null,
@@ -114,7 +114,7 @@ export const MATERIAS: Materia[] = [
   },
   {
     id: "M11",
-    año_del_ciclo: 5,
+    anio_del_ciclo: 5,
     nombre: "Taller PC",
     programa: 2026,
     contenidos: null,
@@ -125,7 +125,7 @@ export const MATERIAS: Materia[] = [
   },
   {
     id: "M12",
-    año_del_ciclo: 5,
+    anio_del_ciclo: 5,
     nombre: "Sociologia de las organizaciones",
     programa: 2026,
     contenidos: null,
@@ -136,7 +136,7 @@ export const MATERIAS: Materia[] = [
   },
   {
     id: "M13",
-    año_del_ciclo: 1,
+    anio_del_ciclo: 1,
     nombre: "Biologia",
     programa: 2025,
     contenidos: null,
@@ -147,7 +147,7 @@ export const MATERIAS: Materia[] = [
   },
   {
     id: "M14",
-    año_del_ciclo: 1,
+    anio_del_ciclo: 1,
     nombre: "TTC",
     programa: 2025,
     contenidos: null,
@@ -158,7 +158,7 @@ export const MATERIAS: Materia[] = [
   },
   {
     id: "M15",
-    año_del_ciclo: 1,
+    anio_del_ciclo: 1,
     nombre: "Matematicas",
     programa: 2026,
     contenidos: null,
@@ -169,7 +169,7 @@ export const MATERIAS: Materia[] = [
   },
   {
     id: "M16",
-    año_del_ciclo: 1,
+    anio_del_ciclo: 1,
     nombre: "Lengua y Literatura",
     programa: 2026,
     contenidos: null,
@@ -180,7 +180,7 @@ export const MATERIAS: Materia[] = [
   },
   {
     id: "M17",
-    año_del_ciclo: 5,
+    anio_del_ciclo: 5,
     nombre: "Filosofia",
     programa: 2026,
     contenidos: null,

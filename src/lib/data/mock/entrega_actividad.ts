@@ -1,7 +1,10 @@
 // Tabla ENTREGA_ACTIVIDAD
+// Incluye los campos del registro de entrega por QR (experimental):
+//   qr_generado_en, fecha_entrega, fk_registrado_por.
 import type { EntregaActividad } from './types';
 
 export const ENTREGA_ACTIVIDAD: EntregaActividad[] = [
+  // --- Activ1 (Biología, 1°2°): piloto con QR en todo el curso ---
   {
     id: "EntAct1",
     fk_alumno: "A102",
@@ -11,6 +14,9 @@ export const ENTREGA_ACTIVIDAD: EntregaActividad[] = [
     fecha_aprobacion: "2026-03-24",
     cantidad_devoluciones: 0,
     anotaciones: null,
+    qr_generado_en: "2026-03-10T13:20:00",
+    fecha_entrega: "2026-03-17T14:10:00",
+    fk_registrado_por: "P3",
   },
   {
     id: "EntAct2",
@@ -21,6 +27,9 @@ export const ENTREGA_ACTIVIDAD: EntregaActividad[] = [
     fecha_aprobacion: null,
     cantidad_devoluciones: 1,
     anotaciones: "Falta desarrollar la conclusión.",
+    qr_generado_en: "2026-03-10T13:20:00",
+    fecha_entrega: "2026-03-17T14:12:00",
+    fk_registrado_por: "P3",
   },
   {
     id: "EntAct3",
@@ -31,8 +40,12 @@ export const ENTREGA_ACTIVIDAD: EntregaActividad[] = [
     fecha_aprobacion: "2026-03-24",
     cantidad_devoluciones: 0,
     anotaciones: null,
+    qr_generado_en: "2026-03-10T13:20:00",
+    fecha_entrega: "2026-03-17T14:11:00",
+    fk_registrado_por: "P3",
   },
   {
+    // QR impreso y pegado, pero el alumno todavía no entregó (caso "pendiente con QR")
     id: "EntAct4",
     fk_alumno: "A101",
     fk_actividad: "Activ1",
@@ -41,7 +54,12 @@ export const ENTREGA_ACTIVIDAD: EntregaActividad[] = [
     fecha_aprobacion: null,
     cantidad_devoluciones: 0,
     anotaciones: null,
+    qr_generado_en: "2026-03-10T13:20:00",
+    fecha_entrega: null,
+    fk_registrado_por: null,
   },
+
+  // --- Activ2 (TTC, 1°2°): sin QR, entrega cargada a mano por el docente ---
   {
     id: "EntAct5",
     fk_alumno: "A102",
@@ -51,6 +69,9 @@ export const ENTREGA_ACTIVIDAD: EntregaActividad[] = [
     fecha_aprobacion: "2026-03-26",
     cantidad_devoluciones: 0,
     anotaciones: null,
+    qr_generado_en: null,
+    fecha_entrega: "2026-03-19T15:20:00",
+    fk_registrado_por: "P5",
   },
   {
     id: "EntAct6",
@@ -61,7 +82,12 @@ export const ENTREGA_ACTIVIDAD: EntregaActividad[] = [
     fecha_aprobacion: null,
     cantidad_devoluciones: 0,
     anotaciones: null,
+    qr_generado_en: null,
+    fecha_entrega: "2026-03-26T15:05:00",
+    fk_registrado_por: "P2",
   },
+
+  // --- Activ5 (Química, 2°2°): sin QR ---
   {
     id: "EntAct7",
     fk_alumno: "A203",
@@ -71,6 +97,9 @@ export const ENTREGA_ACTIVIDAD: EntregaActividad[] = [
     fecha_aprobacion: "2026-03-30",
     cantidad_devoluciones: 0,
     anotaciones: null,
+    qr_generado_en: null,
+    fecha_entrega: "2026-03-24T14:30:00",
+    fk_registrado_por: "P4",
   },
   {
     id: "EntAct8",
@@ -81,7 +110,12 @@ export const ENTREGA_ACTIVIDAD: EntregaActividad[] = [
     fecha_aprobacion: null,
     cantidad_devoluciones: 0,
     anotaciones: null,
+    qr_generado_en: null,
+    fecha_entrega: null,
+    fk_registrado_por: null,
   },
+
+  // --- Activ8 (Taller PC, 5°3°): con QR ---
   {
     id: "EntAct9",
     fk_alumno: "A303",
@@ -91,6 +125,9 @@ export const ENTREGA_ACTIVIDAD: EntregaActividad[] = [
     fecha_aprobacion: "2026-04-02",
     cantidad_devoluciones: 0,
     anotaciones: null,
+    qr_generado_en: "2026-03-19T13:15:00",
+    fecha_entrega: "2026-03-27T15:00:00",
+    fk_registrado_por: "P3",
   },
   {
     id: "EntAct10",
@@ -101,5 +138,8 @@ export const ENTREGA_ACTIVIDAD: EntregaActividad[] = [
     fecha_aprobacion: null,
     cantidad_devoluciones: 2,
     anotaciones: "Segunda devolución: faltan las citas bibliográficas.",
+    qr_generado_en: "2026-03-19T13:15:00",
+    fecha_entrega: "2026-03-27T15:02:00",
+    fk_registrado_por: "P3",
   },
 ];

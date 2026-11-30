@@ -7,7 +7,7 @@ export default function TeacherLayout() {
   if (!user) {
     return <Redirect href="/login" />;
   }
-  if (user.rol !== 'Profesor') {
+  if (user.rol !== 'profesor') {
     return <Redirect href="/admin" />;
   }
 
