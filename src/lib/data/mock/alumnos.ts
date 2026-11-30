@@ -17,6 +17,7 @@ export const ALUMNOS: Alumno[] = [
     email_personal: "ruben.aciar@alumnos.gestoresrn.edu.ar",
     activo: true,
     observaciones_generales: "Asistencia crítica (0% en 2° cuatrimestre a la fecha de corte del mock).",
+    fecha_egreso: null,
   },
   {
     id: "A102",
@@ -33,6 +34,7 @@ export const ALUMNOS: Alumno[] = [
     email_personal: "amanda.araya@alumnos.gestoresrn.edu.ar",
     activo: true,
     observaciones_generales: null,
+    fecha_egreso: null,
   },
   {
     id: "A103",
@@ -49,6 +51,7 @@ export const ALUMNOS: Alumno[] = [
     email_personal: "ariel.barco@alumnos.gestoresrn.edu.ar",
     activo: true,
     observaciones_generales: null,
+    fecha_egreso: null,
   },
   {
     id: "A104",
@@ -65,6 +68,7 @@ export const ALUMNOS: Alumno[] = [
     email_personal: "mariano.manriquez@alumnos.gestoresrn.edu.ar",
     activo: true,
     observaciones_generales: "Buen desempeño sostenido.",
+    fecha_egreso: null,
   },
   {
     id: "A105",
@@ -81,6 +85,7 @@ export const ALUMNOS: Alumno[] = [
     email_personal: "rafael.alegre@alumnos.gestoresrn.edu.ar",
     activo: false,
     observaciones_generales: "Baja: dejó la escuela en el 1° cuatrimestre 2026.",
+    fecha_egreso: null,
   },
   {
     id: "A106",
@@ -97,6 +102,7 @@ export const ALUMNOS: Alumno[] = [
     email_personal: "damian.brites@alumnos.gestoresrn.edu.ar",
     activo: false,
     observaciones_generales: "Baja: dejó la escuela en el 1° cuatrimestre 2026.",
+    fecha_egreso: null,
   },
   {
     id: "A107",
@@ -113,6 +119,7 @@ export const ALUMNOS: Alumno[] = [
     email_personal: "emir.abdala@alumnos.gestoresrn.edu.ar",
     activo: true,
     observaciones_generales: "Buen desempeño sostenido.",
+    fecha_egreso: null,
   },
   {
     id: "A108",
@@ -129,6 +136,7 @@ export const ALUMNOS: Alumno[] = [
     email_personal: "juan.merlo@alumnos.gestoresrn.edu.ar",
     activo: true,
     observaciones_generales: "Desempeño irregular.",
+    fecha_egreso: null,
   },
   {
     id: "A201",
@@ -145,6 +153,7 @@ export const ALUMNOS: Alumno[] = [
     email_personal: "roberto.armandini@alumnos.gestoresrn.edu.ar",
     activo: true,
     observaciones_generales: "En 2025 no cumplió la asistencia mínima (75%) requerida para aprobar la trayectoria.",
+    fecha_egreso: null,
   },
   {
     id: "A202",
@@ -161,6 +170,7 @@ export const ALUMNOS: Alumno[] = [
     email_personal: "gabriela.alvarez@alumnos.gestoresrn.edu.ar",
     activo: true,
     observaciones_generales: "Adeuda 1° año: aprobó TTC 2025 pero desaprobó Biología del 2° cuatrimestre → perdió la trayectoria completa.",
+    fecha_egreso: null,
   },
   {
     id: "A203",
@@ -177,6 +187,7 @@ export const ALUMNOS: Alumno[] = [
     email_personal: "rebeca.weber@alumnos.gestoresrn.edu.ar",
     activo: true,
     observaciones_generales: null,
+    fecha_egreso: null,
   },
   {
     id: "A204",
@@ -193,6 +204,7 @@ export const ALUMNOS: Alumno[] = [
     email_personal: "valentina.basualdo@alumnos.gestoresrn.edu.ar",
     activo: true,
     observaciones_generales: "Adeuda 1° año: aprobó TTC 2025 pero desaprobó Biología del 1° cuatrimestre → perdió la trayectoria completa.",
+    fecha_egreso: null,
   },
   {
     id: "A205",
@@ -209,6 +221,7 @@ export const ALUMNOS: Alumno[] = [
     email_personal: "francisco.sanchez@alumnos.gestoresrn.edu.ar",
     activo: true,
     observaciones_generales: "Adeuda la trayectoria de 1° año (2025).",
+    fecha_egreso: null,
   },
   {
     id: "A206",
@@ -225,6 +238,7 @@ export const ALUMNOS: Alumno[] = [
     email_personal: "nahuel.glomba@alumnos.gestoresrn.edu.ar",
     activo: true,
     observaciones_generales: "Adeuda 1° año: aprobó TTC 2025 pero desaprobó Biología en ambos cuatrimestres → perdió la trayectoria completa.",
+    fecha_egreso: null,
   },
   {
     id: "A207",
@@ -241,6 +255,7 @@ export const ALUMNOS: Alumno[] = [
     email_personal: "aldana.fernandez@alumnos.gestoresrn.edu.ar",
     activo: true,
     observaciones_generales: "Alumna nueva en la institución en 2026, no cursó 1° año en esta escuela.",
+    fecha_egreso: null,
   },
   {
     id: "A208",
@@ -257,6 +272,7 @@ export const ALUMNOS: Alumno[] = [
     email_personal: "samuel.podhajcer@alumnos.gestoresrn.edu.ar",
     activo: true,
     observaciones_generales: "Adeuda la trayectoria de 1° año (2025).",
+    fecha_egreso: null,
   },
   {
     id: "A301",
@@ -273,6 +289,7 @@ export const ALUMNOS: Alumno[] = [
     email_personal: "matias.ascencio@alumnos.gestoresrn.edu.ar",
     activo: true,
     observaciones_generales: "Adeuda las trayectorias de 2°, 3° y 4° año.",
+    fecha_egreso: null,
   },
   {
     id: "A302",
@@ -289,6 +306,7 @@ export const ALUMNOS: Alumno[] = [
     email_personal: "carla.perez@alumnos.gestoresrn.edu.ar",
     activo: true,
     observaciones_generales: "Adeuda las trayectorias de 3° y 4° año.",
+    fecha_egreso: null,
   },
   {
     id: "A303",
@@ -305,6 +323,7 @@ export const ALUMNOS: Alumno[] = [
     email_personal: "vicente.basco@alumnos.gestoresrn.edu.ar",
     activo: true,
     observaciones_generales: null,
+    fecha_egreso: null,
   },
   {
     id: "A304",
@@ -321,6 +340,7 @@ export const ALUMNOS: Alumno[] = [
     email_personal: "juan.salvia@alumnos.gestoresrn.edu.ar",
     activo: true,
     observaciones_generales: "Adeuda la trayectoria de 4° año.",
+    fecha_egreso: null,
   },
   {
     id: "A305",
@@ -337,6 +357,7 @@ export const ALUMNOS: Alumno[] = [
     email_personal: "brenda.morales@alumnos.gestoresrn.edu.ar",
     activo: true,
     observaciones_generales: "Adeuda las trayectorias de 3° y 4° año.",
+    fecha_egreso: null,
   },
   {
     id: "A306",
@@ -353,6 +374,7 @@ export const ALUMNOS: Alumno[] = [
     email_personal: "daniel.leder@alumnos.gestoresrn.edu.ar",
     activo: true,
     observaciones_generales: "Adeuda las trayectorias de 1°, 2°, 3° y 4° año.",
+    fecha_egreso: null,
   },
   {
     id: "A307",
@@ -369,6 +391,7 @@ export const ALUMNOS: Alumno[] = [
     email_personal: "andres.ponzinnibio@alumnos.gestoresrn.edu.ar",
     activo: true,
     observaciones_generales: "Adeuda las trayectorias de 1°, 2°, 3° y 4° año.",
+    fecha_egreso: null,
   },
   {
     id: "A308",
@@ -385,5 +408,6 @@ export const ALUMNOS: Alumno[] = [
     email_personal: "mariana.randazo@alumnos.gestoresrn.edu.ar",
     activo: true,
     observaciones_generales: null,
+    fecha_egreso: null,
   },
 ];

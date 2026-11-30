@@ -25,6 +25,7 @@ Studio (panel para ver y editar tablas): http://127.0.0.1:54323
 | `…120500_comunicaciones_informes` | Mensajes, firmas de familias, Informes |
 | `…120600_audit_log` | Bitácora de cambios (append-only) y triggers en las 16 tablas |
 | `…120700_enable_rls` | RLS activado en las 17 tablas (todo denegado hasta crear políticas) |
+| `20261129120000_trayectorias_regularizacion_permisos` | Trayectoria con 2 estados (adeudada calculada), bloqueo por orden, vías de aprobación, instancias de regularización (6/año, 3/cuatrimestre), cierre de año con vista previa, pases/FinEs, forzado SAGE, docente a cargo y suplencias, `fecha_egreso`. Diseño: `diseno_trayectorias.md` |
 
 ## Reglas que ahora aplica la base (no solo la app)
 

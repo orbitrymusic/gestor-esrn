@@ -9,6 +9,9 @@ export const ASIGNACION_DICTADO: AsignacionDictadoDeMaterias[] = [
     fk_curso: "C6",
     fecha_asignacion: "2026-02-20",
     fecha_inactivacion: null,
+    tipo: "titular",
+    a_cargo: true,
+    vigente_hasta: null,
   },
   {
     id: "Asign2",
@@ -17,6 +20,9 @@ export const ASIGNACION_DICTADO: AsignacionDictadoDeMaterias[] = [
     fk_curso: "C6",
     fecha_asignacion: "2026-02-20",
     fecha_inactivacion: null,
+    tipo: "titular",
+    a_cargo: true,
+    vigente_hasta: null,
   },
   {
     id: "Asign3",
@@ -25,6 +31,9 @@ export const ASIGNACION_DICTADO: AsignacionDictadoDeMaterias[] = [
     fk_curso: "C6",
     fecha_asignacion: "2026-02-20",
     fecha_inactivacion: null,
+    tipo: "titular",
+    a_cargo: false,
+    vigente_hasta: null,
   },
   {
     id: "Asign4",
@@ -33,6 +42,9 @@ export const ASIGNACION_DICTADO: AsignacionDictadoDeMaterias[] = [
     fk_curso: "C6",
     fecha_asignacion: "2026-02-20",
     fecha_inactivacion: null,
+    tipo: "titular",
+    a_cargo: false,
+    vigente_hasta: null,
   },
   {
     id: "Asign5",
@@ -41,6 +53,9 @@ export const ASIGNACION_DICTADO: AsignacionDictadoDeMaterias[] = [
     fk_curso: "C6",
     fecha_asignacion: "2026-02-20",
     fecha_inactivacion: null,
+    tipo: "titular",
+    a_cargo: true,
+    vigente_hasta: null,
   },
   {
     id: "Asign6",
@@ -49,6 +64,9 @@ export const ASIGNACION_DICTADO: AsignacionDictadoDeMaterias[] = [
     fk_curso: "C6",
     fecha_asignacion: "2026-02-20",
     fecha_inactivacion: null,
+    tipo: "titular",
+    a_cargo: true,
+    vigente_hasta: null,
   },
   {
     id: "Asign7",
@@ -57,6 +75,9 @@ export const ASIGNACION_DICTADO: AsignacionDictadoDeMaterias[] = [
     fk_curso: "C12",
     fecha_asignacion: "2026-02-20",
     fecha_inactivacion: null,
+    tipo: "titular",
+    a_cargo: true,
+    vigente_hasta: null,
   },
   {
     id: "Asign8",
@@ -65,6 +86,9 @@ export const ASIGNACION_DICTADO: AsignacionDictadoDeMaterias[] = [
     fk_curso: "C12",
     fecha_asignacion: "2026-02-20",
     fecha_inactivacion: null,
+    tipo: "titular",
+    a_cargo: false,
+    vigente_hasta: null,
   },
   {
     id: "Asign9",
@@ -73,6 +97,9 @@ export const ASIGNACION_DICTADO: AsignacionDictadoDeMaterias[] = [
     fk_curso: "C12",
     fecha_asignacion: "2026-02-20",
     fecha_inactivacion: null,
+    tipo: "titular",
+    a_cargo: false,
+    vigente_hasta: null,
   },
   {
     id: "Asign10",
@@ -81,6 +108,9 @@ export const ASIGNACION_DICTADO: AsignacionDictadoDeMaterias[] = [
     fk_curso: "C12",
     fecha_asignacion: "2026-02-20",
     fecha_inactivacion: null,
+    tipo: "titular",
+    a_cargo: true,
+    vigente_hasta: null,
   },
   {
     id: "Asign11",
@@ -89,6 +119,9 @@ export const ASIGNACION_DICTADO: AsignacionDictadoDeMaterias[] = [
     fk_curso: "C12",
     fecha_asignacion: "2026-02-20",
     fecha_inactivacion: null,
+    tipo: "titular",
+    a_cargo: true,
+    vigente_hasta: null,
   },
   {
     id: "Asign12",
@@ -97,6 +130,9 @@ export const ASIGNACION_DICTADO: AsignacionDictadoDeMaterias[] = [
     fk_curso: "C30",
     fecha_asignacion: "2026-02-20",
     fecha_inactivacion: null,
+    tipo: "titular",
+    a_cargo: true,
+    vigente_hasta: null,
   },
   {
     id: "Asign13",
@@ -105,6 +141,9 @@ export const ASIGNACION_DICTADO: AsignacionDictadoDeMaterias[] = [
     fk_curso: "C30",
     fecha_asignacion: "2026-02-20",
     fecha_inactivacion: null,
+    tipo: "titular",
+    a_cargo: false,
+    vigente_hasta: null,
   },
   {
     id: "Asign14",
@@ -113,6 +152,9 @@ export const ASIGNACION_DICTADO: AsignacionDictadoDeMaterias[] = [
     fk_curso: "C30",
     fecha_asignacion: "2026-02-20",
     fecha_inactivacion: null,
+    tipo: "titular",
+    a_cargo: false,
+    vigente_hasta: null,
   },
   {
     id: "Asign15",
@@ -121,6 +163,9 @@ export const ASIGNACION_DICTADO: AsignacionDictadoDeMaterias[] = [
     fk_curso: "C30",
     fecha_asignacion: "2026-02-20",
     fecha_inactivacion: null,
+    tipo: "titular",
+    a_cargo: true,
+    vigente_hasta: null,
   },
   {
     id: "Asign16",
@@ -129,6 +174,9 @@ export const ASIGNACION_DICTADO: AsignacionDictadoDeMaterias[] = [
     fk_curso: "C30",
     fecha_asignacion: "2026-02-20",
     fecha_inactivacion: null,
+    tipo: "titular",
+    a_cargo: false,
+    vigente_hasta: null,
   },
   {
     id: "Asign17",
@@ -137,5 +185,8 @@ export const ASIGNACION_DICTADO: AsignacionDictadoDeMaterias[] = [
     fk_curso: "C30",
     fecha_asignacion: "2026-02-20",
     fecha_inactivacion: null,
+    tipo: "titular",
+    a_cargo: true,
+    vigente_hasta: null,
   },
 ];

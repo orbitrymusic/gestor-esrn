@@ -5,7 +5,13 @@
 export type Rol = 'admin' | 'profesor';
 export type Turno = 'Mañana' | 'Tarde';
 export type CicloInstitucional = 'Ciclo Basico' | 'Ciclo Superior' | 'Ciclo Orientado';
-export type EstadoTrayectoria = 'en curso' | 'aprobada' | 'vencida-perdida';
+// Solo dos estados guardados. "Adeudada" se calcula: en curso con su año lectivo ya cerrado
+// (o cargada por pase sin curso). Ver supabase/diseno_trayectorias.md.
+export type EstadoTrayectoria = 'en curso' | 'aprobada';
+export type ViaAprobacion = 'cursada' | 'regularizacion' | 'externa' | 'forzada_sage';
+export type OrigenTrayectoria = 'escuela' | 'pase' | 'externa';
+export type ResultadoInstancia = 'aprobado' | 'desaprobado' | 'ausente';
+export type TipoAsignacion = 'titular' | 'suplente';
 export type EstadoEntrega = 'pendiente' | 'entregado' | 'devuelto' | 'aprobado';
 export type MotivoSalida = 'Baño' | 'Fotocopias' | 'Otro';
 export type MedioMensaje = 'Email' | 'Impreso';
@@ -42,6 +48,8 @@ export interface Alumno {
   email_personal: string | null;
   activo: boolean;
   observaciones_generales: string | null;
+  // Terminó su paso por la escuela. El título se calcula desde las trayectorias.
+  fecha_egreso: string | null;
 }
 
 export interface Curso {
@@ -80,18 +88,62 @@ export interface AsignacionDictadoDeMaterias {
   fk_curso: string;
   fecha_asignacion: string;
   fecha_inactivacion: string | null;
+  tipo: TipoAsignacion;
+  // Titular que carga la cursada (uno solo por materia y curso). Una suplencia vigente tiene prioridad.
+  a_cargo: boolean;
+  // Solo suplencias: hasta cuándo.
+  vigente_hasta: string | null;
 }
 
 export interface Trayectoria {
   id: string;
   fk_alumno: string;
-  fk_curso: string;
+  fk_curso: string | null;          // null en pases y vías externas
   area: string;
   ciclo_institucional: CicloInstitucional;
-  anio_lectivo: number;
+  anio_lectivo: number | null;      // null en pases y vías externas sin año conocido
+  anio_del_ciclo: number;           // 1 a 5
   aprobado_fecha: string | null;
   estado: EstadoTrayectoria;
+  aprobada_via: ViaAprobacion | null;
+  origen: OrigenTrayectoria;
+  institucion_o_plan: string | null;
+  motivo_forzado: string | null;
+  fk_forzado_por: string | null;
+  forzado_en: string | null;
+  perdida_por_correlatividad: boolean;
   anotaciones: string | null;
+}
+
+export interface ParametrosAnioLectivo {
+  id: string;
+  anio_lectivo: number;
+  fin_primer_cuatrimestre: string;
+  fecha_cierre: string;             // 15/12 en general, nunca después del 20/12
+  cierre_ejecutado_en: string | null;
+  fk_cierre_por: string | null;
+}
+
+export interface InstanciaRegularizacion {
+  id: string;
+  fk_trayectoria: string;
+  fecha: string;
+  contenidos: string | null;
+  guia_entregada_en: string | null;
+  guia_devuelta_en: string | null;
+  defensa_fecha: string | null;
+  resultado: ResultadoInstancia | null;
+  nota: number | null;
+  observaciones: string | null;
+  fk_registrado_por: string | null;
+  creado_en: string;
+}
+
+export interface InstanciaDocente {
+  id: string;
+  fk_instancia: string;
+  fk_personal: string;
+  responsable: boolean;
 }
 
 export interface TrayectoriaMateria {

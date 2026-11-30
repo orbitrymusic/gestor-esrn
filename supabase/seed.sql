@@ -92,6 +92,15 @@ insert into public.cursos ("id", "agrupamiento", "turno", "anio_lectivo") values
   ('2fc308ef-3118-5451-95c0-bd0076aa9163', '4°3°', 'Tarde', 2025)  -- C34
 ;
 
+-- parametros_anio_lectivo (5): 2022 a 2025 ya cerrados; 2026 en curso.
+insert into public.parametros_anio_lectivo ("anio_lectivo", "fin_primer_cuatrimestre", "fecha_cierre", "cierre_ejecutado_en") values
+  (2022, '2022-07-08', '2022-12-15', '2022-12-15 18:00:00-03'),
+  (2023, '2023-07-07', '2023-12-15', '2023-12-15 18:00:00-03'),
+  (2024, '2024-07-05', '2024-12-13', '2024-12-13 18:00:00-03'),
+  (2025, '2025-07-04', '2025-12-15', '2025-12-15 18:00:00-03'),
+  (2026, '2026-07-10', '2026-12-15', null)
+;
+
 -- matricula (24)
 insert into public.matricula ("id", "fk_alumno", "fk_curso", "fecha_desde", "fecha_hasta", "activa", "motivo_cambio") values
   ('cf7e05e8-8f66-58f1-9773-ff54a87da7bd', '01269d39-751a-5ece-8def-637bb7c61396', 'd5383f86-c80e-52a4-936c-12eb3d1f338a', '2026-03-01', null, true, null),  -- Matr1
@@ -162,6 +171,26 @@ insert into public.asignacion_dictado ("id", "fk_personal", "fk_materia", "fk_cu
   ('96f00ebe-92df-52e8-8e60-9e4931892eb2', 'f3563d07-1a0d-5c97-9727-7790e7495577', '9c3b01cf-2e20-5952-a39a-ee6df95d55b0', '2fa5ebd4-fba6-5500-a762-298c2bcd373d', '2026-02-20', null)  -- Asign17
 ;
 
+-- Un titular a cargo por materia y curso (en los talleres, el primero de la lista).
+update public.asignacion_dictado set a_cargo = true where id in (
+  '78b7080a-cae2-5dcd-a11f-dd64dde92ebf',  -- Asign1  Biología 1°2° (P3)
+  'b08c2a01-b299-5320-ac6f-b0437616bf80',  -- Asign2  TTC 1°2°, taller (P5 a cargo; P2 y P3 solo consultan)
+  '43b1c5fe-fe7c-5594-b1e3-17a53502cec8',  -- Asign5  Matemática 1°2°
+  '7f66181b-60e7-5e9e-829a-8106fc318c51',  -- Asign6  Lengua 1°2°
+  'ee4828e3-a740-5fab-9864-126142cbc170',  -- Asign7  TMult. 2°2°, taller (P3 a cargo)
+  'feb35723-74a2-530b-b900-dc0b23293629',  -- Asign10 Química 2°2°
+  'b4541451-44c8-5e75-834b-84a97fa7f913',  -- Asign11 Física 2°2° (P2)
+  'a2332a8d-b218-5398-af0f-56b04a8c5407',  -- Asign12 Taller PC 5°3°, taller (P3 a cargo)
+  '02edd896-7122-599c-83c2-0549ed5f3645',  -- Asign15 Sociología 5°3° (P7 a cargo)
+  '96f00ebe-92df-52e8-8e60-9e4931892eb2'   -- Asign17 Filosofía 5°3°
+);
+
+-- Suplencia de ejemplo: Física 2°2°, P6 reemplaza a P2 durante agosto 2026 (ya vencida:
+-- hoy la carga volvió sola a P2).
+insert into public.asignacion_dictado ("id", "fk_personal", "fk_materia", "fk_curso", "fecha_asignacion", "fecha_inactivacion", "tipo", "a_cargo", "vigente_hasta") values
+  ('6b1e2d4c-0a7f-4c11-9d3e-5f2a8b9c0d11', '516ceb77-3033-50ce-b0d5-c3f9a9ed41a3', '30ec81fc-5048-5afa-9524-20c024aa7d5b', 'fdf71589-51de-5758-87bc-b5e33d24ddb1', '2026-08-03', null, 'suplente', false, '2026-08-28')  -- AsignSup1
+;
+
 -- actividades (10)
 insert into public.actividades ("id", "fk_materia", "fk_curso", "nombre", "contenidos", "fecha_incorpora_actividad") values
   ('f3b6b731-1403-59c2-a41d-6508111b52b3', '2ebfc96c-69ed-506b-94d6-e2a4704bb6cb', 'd5383f86-c80e-52a4-936c-12eb3d1f338a', 'TP N°1: La biología y sus ramas', 'Ramas de la biología, método científico aplicado a las ciencias naturales.', '2026-03-10'),  -- Activ1
@@ -191,6 +220,8 @@ insert into public.entrega_actividad ("id", "fk_alumno", "fk_actividad", "estado
 ;
 
 -- trayectoria (56)
+-- anio_del_ciclo lo completa la base desde el curso. Las que eran "vencida-perdida"
+-- quedaron "en curso": como su año lectivo ya cerró, cuentan como ADEUDADAS.
 insert into public.trayectoria ("id", "fk_alumno", "fk_curso", "area", "ciclo_institucional", "anio_lectivo", "aprobado_fecha", "estado", "anotaciones") values
   ('b1982930-df52-515a-aa34-daecec9808cf', '01269d39-751a-5ece-8def-637bb7c61396', 'd5383f86-c80e-52a4-936c-12eb3d1f338a', 'Ciencia y Tecnologia', 'Ciclo Basico', 2026, null, 'en curso', null),  -- T1
   ('eb681dfd-62ce-53ea-a502-05a2137509d0', '0d952944-78ee-5108-b249-93c72fc8bb5b', 'd5383f86-c80e-52a4-936c-12eb3d1f338a', 'Ciencia y Tecnologia', 'Ciclo Basico', 2026, null, 'en curso', null),  -- T2
@@ -202,48 +233,48 @@ insert into public.trayectoria ("id", "fk_alumno", "fk_curso", "area", "ciclo_in
   ('5887bf70-5344-5ee4-a28c-e69e9078c9d9', 'aaadc7cc-d05b-5347-a7ec-691d34686658', 'd5383f86-c80e-52a4-936c-12eb3d1f338a', 'Ciencia y Tecnologia', 'Ciclo Basico', 2026, null, 'en curso', null),  -- T8
   ('bf9e84e1-4a72-5b18-844b-746f01515d91', '2087a481-dd22-5fbc-95aa-9d33a0efdc4c', 'd5383f86-c80e-52a4-936c-12eb3d1f338a', 'Matematica', 'Ciclo Basico', 2026, null, 'en curso', null),  -- T9
   ('9b4635e9-3bcc-5e3b-96d8-f767df496153', '9657455a-09dd-5252-9950-e27c0b589e42', 'd5383f86-c80e-52a4-936c-12eb3d1f338a', 'Lengua y Literatura', 'Ciclo Basico', 2026, null, 'en curso', null),  -- T10
-  ('74ce3369-5bdb-51f8-b07c-a13b77b038a6', '99ba0936-650d-5a61-aa3c-e7cf57aaa27e', '025c1584-9515-5120-952f-b1d8631c652d', 'Ciencia y Tecnologia', 'Ciclo Basico', 2025, null, 'vencida-perdida', 'En 2025 no cumplió la asistencia mínima (75%) para aprobar la trayectoria de 1° año.'),  -- T11
+  ('74ce3369-5bdb-51f8-b07c-a13b77b038a6', '99ba0936-650d-5a61-aa3c-e7cf57aaa27e', '025c1584-9515-5120-952f-b1d8631c652d', 'Ciencia y Tecnologia', 'Ciclo Basico', 2025, null, 'en curso', 'En 2025 no cumplió la asistencia mínima (75%) para aprobar la trayectoria de 1° año.'),  -- T11
   ('7f86e43d-5376-588a-b282-96ef8ab6b457', '99ba0936-650d-5a61-aa3c-e7cf57aaa27e', 'fdf71589-51de-5758-87bc-b5e33d24ddb1', 'Ciencia y Tecnologia', 'Ciclo Basico', 2026, null, 'en curso', null),  -- T12
-  ('a0a548d9-c241-54c9-8991-5b00f86a5776', '451da646-6481-58bf-9bf5-fe22bddc6026', '025c1584-9515-5120-952f-b1d8631c652d', 'Ciencia y Tecnologia', 'Ciclo Basico', 2025, null, 'vencida-perdida', 'Aprobó TTC 2025 (ambos cuatrimestres) pero desaprobó Biología del 2° cuatrimestre. Al vencer el plazo perdió también lo aprobado de TTC.'),  -- T13
+  ('a0a548d9-c241-54c9-8991-5b00f86a5776', '451da646-6481-58bf-9bf5-fe22bddc6026', '025c1584-9515-5120-952f-b1d8631c652d', 'Ciencia y Tecnologia', 'Ciclo Basico', 2025, null, 'en curso', 'Aprobó TTC 2025 (ambos cuatrimestres) pero desaprobó Biología del 2° cuatrimestre. Al vencer el plazo perdió también lo aprobado de TTC.'),  -- T13
   ('95791230-6b54-5a88-813b-bcbb9690dc97', '451da646-6481-58bf-9bf5-fe22bddc6026', 'fdf71589-51de-5758-87bc-b5e33d24ddb1', 'Ciencia y Tecnologia', 'Ciclo Basico', 2026, null, 'en curso', null),  -- T14
   ('c97f4610-bbfe-501c-8358-d5a857cdb430', 'ef3822e8-8cf5-5e5c-87fd-bf86fc22c70f', 'fdf71589-51de-5758-87bc-b5e33d24ddb1', 'Ciencia y Tecnologia', 'Ciclo Basico', 2026, null, 'en curso', null),  -- T15
-  ('e783453c-50bf-53b8-8130-d3699529dc74', '1b2df5d9-67e0-57c6-ab48-2cbfc86c0b69', '025c1584-9515-5120-952f-b1d8631c652d', 'Ciencia y Tecnologia', 'Ciclo Basico', 2025, null, 'vencida-perdida', 'Aprobó TTC 2025 pero desaprobó Biología del 1° cuatrimestre. Al vencer el plazo perdió también lo aprobado de TTC.'),  -- T16
+  ('e783453c-50bf-53b8-8130-d3699529dc74', '1b2df5d9-67e0-57c6-ab48-2cbfc86c0b69', '025c1584-9515-5120-952f-b1d8631c652d', 'Ciencia y Tecnologia', 'Ciclo Basico', 2025, null, 'en curso', 'Aprobó TTC 2025 pero desaprobó Biología del 1° cuatrimestre. Al vencer el plazo perdió también lo aprobado de TTC.'),  -- T16
   ('23ee3d98-5f51-5099-843c-01018b820090', '1b2df5d9-67e0-57c6-ab48-2cbfc86c0b69', 'fdf71589-51de-5758-87bc-b5e33d24ddb1', 'Ciencia y Tecnologia', 'Ciclo Basico', 2026, null, 'en curso', null),  -- T17
-  ('1f9bbdc3-7dfd-511f-816c-a0181d5248f5', 'a2c3c1ac-0853-5673-9a52-7fdf9ad10b39', '025c1584-9515-5120-952f-b1d8631c652d', 'Ciencia y Tecnologia', 'Ciclo Basico', 2025, null, 'vencida-perdida', 'Adeuda la trayectoria de 1° año (2025), sin mayor detalle registrado.'),  -- T18
+  ('1f9bbdc3-7dfd-511f-816c-a0181d5248f5', 'a2c3c1ac-0853-5673-9a52-7fdf9ad10b39', '025c1584-9515-5120-952f-b1d8631c652d', 'Ciencia y Tecnologia', 'Ciclo Basico', 2025, null, 'en curso', 'Adeuda la trayectoria de 1° año (2025), sin mayor detalle registrado.'),  -- T18
   ('f758e781-3388-5ef8-b3cb-830caf6fc486', 'a2c3c1ac-0853-5673-9a52-7fdf9ad10b39', 'fdf71589-51de-5758-87bc-b5e33d24ddb1', 'Ciencia y Tecnologia', 'Ciclo Basico', 2026, null, 'en curso', null),  -- T19
-  ('3b5503ce-0434-5040-8209-e4a494950ff4', '86858095-a980-5a20-9061-00e6e7e34de1', '025c1584-9515-5120-952f-b1d8631c652d', 'Ciencia y Tecnologia', 'Ciclo Basico', 2025, null, 'vencida-perdida', 'Desaprobó Biología en ambos cuatrimestres de 2025. Al vencer el plazo perdió también lo aprobado de TTC.'),  -- T20
+  ('3b5503ce-0434-5040-8209-e4a494950ff4', '86858095-a980-5a20-9061-00e6e7e34de1', '025c1584-9515-5120-952f-b1d8631c652d', 'Ciencia y Tecnologia', 'Ciclo Basico', 2025, null, 'en curso', 'Desaprobó Biología en ambos cuatrimestres de 2025. Al vencer el plazo perdió también lo aprobado de TTC.'),  -- T20
   ('fefaf28b-bbc0-55ee-bfac-7e31fa428a64', '86858095-a980-5a20-9061-00e6e7e34de1', 'fdf71589-51de-5758-87bc-b5e33d24ddb1', 'Ciencia y Tecnologia', 'Ciclo Basico', 2026, null, 'en curso', null),  -- T21
   ('50dfcc0e-60c3-57dc-b3da-ae02ff22194f', '48a8fc8a-2340-5b0d-bbbd-b00768745008', 'fdf71589-51de-5758-87bc-b5e33d24ddb1', 'Ciencia y Tecnologia', 'Ciclo Basico', 2026, null, 'en curso', null),  -- T22
-  ('f2ff7dbb-5c31-566e-b7e1-62e4ecba59b0', '89707fc5-8003-5ca2-9eba-fd330af388c7', '025c1584-9515-5120-952f-b1d8631c652d', 'Ciencia y Tecnologia', 'Ciclo Basico', 2025, null, 'vencida-perdida', 'Adeuda la trayectoria de 1° año (2025), sin mayor detalle registrado.'),  -- T23
+  ('f2ff7dbb-5c31-566e-b7e1-62e4ecba59b0', '89707fc5-8003-5ca2-9eba-fd330af388c7', '025c1584-9515-5120-952f-b1d8631c652d', 'Ciencia y Tecnologia', 'Ciclo Basico', 2025, null, 'en curso', 'Adeuda la trayectoria de 1° año (2025), sin mayor detalle registrado.'),  -- T23
   ('a476fb43-c9e9-56dd-91a1-7bc22660058b', '89707fc5-8003-5ca2-9eba-fd330af388c7', 'fdf71589-51de-5758-87bc-b5e33d24ddb1', 'Ciencia y Tecnologia', 'Ciclo Basico', 2026, null, 'en curso', null),  -- T24
-  ('b7ef2c10-5d24-5174-842c-5ea870ffd635', '3e36ffbf-e679-5f15-8211-47d3de8698a6', 'ac8efb2e-9783-58f2-bb31-e6b1eb09171c', 'Ciencia y Tecnologia', 'Ciclo Basico', 2023, null, 'vencida-perdida', 'Adeuda la trayectoria de 2° año (cursada en 2023). Simplificación del mock: no se detalla el desglose por materia de esta trayectoria histórica (no contamos con el catálogo de Materias vigente en ese año); el checklist real debe completarse al cargar la trayectoria en el sistema definitivo.'),  -- T25
-  ('a69fa95c-fef5-54e7-88f4-683abebb1ed3', '3e36ffbf-e679-5f15-8211-47d3de8698a6', '42ff4953-df12-5027-bb4d-b7da884fad30', 'Ciencia y Tecnologia', 'Ciclo Superior', 2024, null, 'vencida-perdida', 'Adeuda la trayectoria de 3° año (cursada en 2024). Simplificación del mock: no se detalla el desglose por materia de esta trayectoria histórica (no contamos con el catálogo de Materias vigente en ese año); el checklist real debe completarse al cargar la trayectoria en el sistema definitivo.'),  -- T26
-  ('ab75fa37-5a03-569f-9982-2e305f6c992f', '3e36ffbf-e679-5f15-8211-47d3de8698a6', '2fc308ef-3118-5451-95c0-bd0076aa9163', 'Ciencia y Tecnologia', 'Ciclo Superior', 2025, null, 'vencida-perdida', 'Adeuda la trayectoria de 4° año (cursada en 2025). Simplificación del mock: no se detalla el desglose por materia de esta trayectoria histórica (no contamos con el catálogo de Materias vigente en ese año); el checklist real debe completarse al cargar la trayectoria en el sistema definitivo.'),  -- T27
+  ('b7ef2c10-5d24-5174-842c-5ea870ffd635', '3e36ffbf-e679-5f15-8211-47d3de8698a6', 'ac8efb2e-9783-58f2-bb31-e6b1eb09171c', 'Ciencia y Tecnologia', 'Ciclo Basico', 2023, null, 'en curso', 'Adeuda la trayectoria de 2° año (cursada en 2023). Simplificación del mock: no se detalla el desglose por materia de esta trayectoria histórica (no contamos con el catálogo de Materias vigente en ese año); el checklist real debe completarse al cargar la trayectoria en el sistema definitivo.'),  -- T25
+  ('a69fa95c-fef5-54e7-88f4-683abebb1ed3', '3e36ffbf-e679-5f15-8211-47d3de8698a6', '42ff4953-df12-5027-bb4d-b7da884fad30', 'Ciencia y Tecnologia', 'Ciclo Superior', 2024, null, 'en curso', 'Adeuda la trayectoria de 3° año (cursada en 2024). Simplificación del mock: no se detalla el desglose por materia de esta trayectoria histórica (no contamos con el catálogo de Materias vigente en ese año); el checklist real debe completarse al cargar la trayectoria en el sistema definitivo.'),  -- T26
+  ('ab75fa37-5a03-569f-9982-2e305f6c992f', '3e36ffbf-e679-5f15-8211-47d3de8698a6', '2fc308ef-3118-5451-95c0-bd0076aa9163', 'Ciencia y Tecnologia', 'Ciclo Superior', 2025, null, 'en curso', 'Adeuda la trayectoria de 4° año (cursada en 2025). Simplificación del mock: no se detalla el desglose por materia de esta trayectoria histórica (no contamos con el catálogo de Materias vigente en ese año); el checklist real debe completarse al cargar la trayectoria en el sistema definitivo.'),  -- T27
   ('33b90d3d-6049-55fd-afaa-30dbc76f3b44', '3e36ffbf-e679-5f15-8211-47d3de8698a6', '2fa5ebd4-fba6-5500-a762-298c2bcd373d', 'Ciencia y Tecnologia', 'Ciclo Orientado', 2026, null, 'en curso', null),  -- T28
   ('11c78e1b-e2f6-5955-ab01-f5d4bff9267e', '3e36ffbf-e679-5f15-8211-47d3de8698a6', '2fa5ebd4-fba6-5500-a762-298c2bcd373d', 'Ciencias Sociales y Humanidades', 'Ciclo Orientado', 2026, null, 'en curso', null),  -- T29
-  ('26717e7f-4518-5e48-b664-26c6bef4f119', '3412ab18-bcb3-5be6-8c03-c720a1918a6a', '42ff4953-df12-5027-bb4d-b7da884fad30', 'Ciencia y Tecnologia', 'Ciclo Superior', 2024, null, 'vencida-perdida', 'Adeuda la trayectoria de 3° año (cursada en 2024). Simplificación del mock: no se detalla el desglose por materia de esta trayectoria histórica (no contamos con el catálogo de Materias vigente en ese año); el checklist real debe completarse al cargar la trayectoria en el sistema definitivo.'),  -- T30
-  ('35c4d206-9eca-54ba-b0b1-befed5f8aa58', '3412ab18-bcb3-5be6-8c03-c720a1918a6a', '2fc308ef-3118-5451-95c0-bd0076aa9163', 'Ciencia y Tecnologia', 'Ciclo Superior', 2025, null, 'vencida-perdida', 'Adeuda la trayectoria de 4° año (cursada en 2025). Simplificación del mock: no se detalla el desglose por materia de esta trayectoria histórica (no contamos con el catálogo de Materias vigente en ese año); el checklist real debe completarse al cargar la trayectoria en el sistema definitivo.'),  -- T31
+  ('26717e7f-4518-5e48-b664-26c6bef4f119', '3412ab18-bcb3-5be6-8c03-c720a1918a6a', '42ff4953-df12-5027-bb4d-b7da884fad30', 'Ciencia y Tecnologia', 'Ciclo Superior', 2024, null, 'en curso', 'Adeuda la trayectoria de 3° año (cursada en 2024). Simplificación del mock: no se detalla el desglose por materia de esta trayectoria histórica (no contamos con el catálogo de Materias vigente en ese año); el checklist real debe completarse al cargar la trayectoria en el sistema definitivo.'),  -- T30
+  ('35c4d206-9eca-54ba-b0b1-befed5f8aa58', '3412ab18-bcb3-5be6-8c03-c720a1918a6a', '2fc308ef-3118-5451-95c0-bd0076aa9163', 'Ciencia y Tecnologia', 'Ciclo Superior', 2025, null, 'en curso', 'Adeuda la trayectoria de 4° año (cursada en 2025). Simplificación del mock: no se detalla el desglose por materia de esta trayectoria histórica (no contamos con el catálogo de Materias vigente en ese año); el checklist real debe completarse al cargar la trayectoria en el sistema definitivo.'),  -- T31
   ('5d505259-2426-5721-84e3-93c7c6e6f902', '3412ab18-bcb3-5be6-8c03-c720a1918a6a', '2fa5ebd4-fba6-5500-a762-298c2bcd373d', 'Ciencia y Tecnologia', 'Ciclo Orientado', 2026, null, 'en curso', null),  -- T32
   ('c8642e61-158f-5cb8-92f1-3d1a387c6289', '3412ab18-bcb3-5be6-8c03-c720a1918a6a', '2fa5ebd4-fba6-5500-a762-298c2bcd373d', 'Ciencias Sociales y Humanidades', 'Ciclo Orientado', 2026, null, 'en curso', null),  -- T33
   ('f6cddccd-61bb-566b-bee6-2696e606a109', '39257845-3119-5ecc-a7bf-8e49772a41c0', '2fa5ebd4-fba6-5500-a762-298c2bcd373d', 'Ciencia y Tecnologia', 'Ciclo Orientado', 2026, null, 'en curso', null),  -- T34
   ('2db03698-8e6c-5f67-a977-6d155ec73d1c', '39257845-3119-5ecc-a7bf-8e49772a41c0', '2fa5ebd4-fba6-5500-a762-298c2bcd373d', 'Ciencias Sociales y Humanidades', 'Ciclo Orientado', 2026, null, 'en curso', null),  -- T35
-  ('7f3a1f9c-b51b-5bd0-8032-d9433f042647', 'a83f8d03-a47d-56ae-b515-7f5813fdc51d', '2fc308ef-3118-5451-95c0-bd0076aa9163', 'Ciencia y Tecnologia', 'Ciclo Superior', 2025, null, 'vencida-perdida', 'Adeuda la trayectoria de 4° año (cursada en 2025). Simplificación del mock: no se detalla el desglose por materia de esta trayectoria histórica (no contamos con el catálogo de Materias vigente en ese año); el checklist real debe completarse al cargar la trayectoria en el sistema definitivo.'),  -- T36
+  ('7f3a1f9c-b51b-5bd0-8032-d9433f042647', 'a83f8d03-a47d-56ae-b515-7f5813fdc51d', '2fc308ef-3118-5451-95c0-bd0076aa9163', 'Ciencia y Tecnologia', 'Ciclo Superior', 2025, null, 'en curso', 'Adeuda la trayectoria de 4° año (cursada en 2025). Simplificación del mock: no se detalla el desglose por materia de esta trayectoria histórica (no contamos con el catálogo de Materias vigente en ese año); el checklist real debe completarse al cargar la trayectoria en el sistema definitivo.'),  -- T36
   ('6cc18b26-07be-5c93-9dc8-b25593b7fc0e', 'a83f8d03-a47d-56ae-b515-7f5813fdc51d', '2fa5ebd4-fba6-5500-a762-298c2bcd373d', 'Ciencia y Tecnologia', 'Ciclo Orientado', 2026, null, 'en curso', null),  -- T37
   ('a42b1112-6a4c-51a0-a0ff-6aa566269cca', 'a83f8d03-a47d-56ae-b515-7f5813fdc51d', '2fa5ebd4-fba6-5500-a762-298c2bcd373d', 'Ciencias Sociales y Humanidades', 'Ciclo Orientado', 2026, null, 'en curso', null),  -- T38
-  ('1bd73c9e-1750-5dd3-9124-ee1083f8227f', '38fa0af5-7b46-5c62-8120-6a0f2134d2a5', '42ff4953-df12-5027-bb4d-b7da884fad30', 'Ciencia y Tecnologia', 'Ciclo Superior', 2024, null, 'vencida-perdida', 'Adeuda la trayectoria de 3° año (cursada en 2024). Simplificación del mock: no se detalla el desglose por materia de esta trayectoria histórica (no contamos con el catálogo de Materias vigente en ese año); el checklist real debe completarse al cargar la trayectoria en el sistema definitivo.'),  -- T39
-  ('86fce718-57d2-53ef-97dc-aaa48e276fe2', '38fa0af5-7b46-5c62-8120-6a0f2134d2a5', '2fc308ef-3118-5451-95c0-bd0076aa9163', 'Ciencia y Tecnologia', 'Ciclo Superior', 2025, null, 'vencida-perdida', 'Adeuda la trayectoria de 4° año (cursada en 2025). Simplificación del mock: no se detalla el desglose por materia de esta trayectoria histórica (no contamos con el catálogo de Materias vigente en ese año); el checklist real debe completarse al cargar la trayectoria en el sistema definitivo.'),  -- T40
+  ('1bd73c9e-1750-5dd3-9124-ee1083f8227f', '38fa0af5-7b46-5c62-8120-6a0f2134d2a5', '42ff4953-df12-5027-bb4d-b7da884fad30', 'Ciencia y Tecnologia', 'Ciclo Superior', 2024, null, 'en curso', 'Adeuda la trayectoria de 3° año (cursada en 2024). Simplificación del mock: no se detalla el desglose por materia de esta trayectoria histórica (no contamos con el catálogo de Materias vigente en ese año); el checklist real debe completarse al cargar la trayectoria en el sistema definitivo.'),  -- T39
+  ('86fce718-57d2-53ef-97dc-aaa48e276fe2', '38fa0af5-7b46-5c62-8120-6a0f2134d2a5', '2fc308ef-3118-5451-95c0-bd0076aa9163', 'Ciencia y Tecnologia', 'Ciclo Superior', 2025, null, 'en curso', 'Adeuda la trayectoria de 4° año (cursada en 2025). Simplificación del mock: no se detalla el desglose por materia de esta trayectoria histórica (no contamos con el catálogo de Materias vigente en ese año); el checklist real debe completarse al cargar la trayectoria en el sistema definitivo.'),  -- T40
   ('2ff862f7-05dd-5734-a5ba-cd18ddf00129', '38fa0af5-7b46-5c62-8120-6a0f2134d2a5', '2fa5ebd4-fba6-5500-a762-298c2bcd373d', 'Ciencia y Tecnologia', 'Ciclo Orientado', 2026, null, 'en curso', null),  -- T41
   ('806ddc82-1c00-5b7f-93b5-1c0282076a87', '38fa0af5-7b46-5c62-8120-6a0f2134d2a5', '2fa5ebd4-fba6-5500-a762-298c2bcd373d', 'Ciencias Sociales y Humanidades', 'Ciclo Orientado', 2026, null, 'en curso', null),  -- T42
-  ('38d6cc56-9253-5435-a36c-26b4e9457223', 'd4ad3549-2437-5cc9-a122-8a3552589bfb', '71d9c025-1510-5c43-b004-d6b8b0beea9d', 'Ciencia y Tecnologia', 'Ciclo Basico', 2022, null, 'vencida-perdida', 'Adeuda la trayectoria de 1° año (cursada en 2022). Simplificación del mock: no se detalla el desglose por materia de esta trayectoria histórica (no contamos con el catálogo de Materias vigente en ese año); el checklist real debe completarse al cargar la trayectoria en el sistema definitivo.'),  -- T43
-  ('92e73f72-9a44-5158-862f-f9397fb68401', 'd4ad3549-2437-5cc9-a122-8a3552589bfb', 'ac8efb2e-9783-58f2-bb31-e6b1eb09171c', 'Ciencia y Tecnologia', 'Ciclo Basico', 2023, null, 'vencida-perdida', 'Adeuda la trayectoria de 2° año (cursada en 2023). Simplificación del mock: no se detalla el desglose por materia de esta trayectoria histórica (no contamos con el catálogo de Materias vigente en ese año); el checklist real debe completarse al cargar la trayectoria en el sistema definitivo.'),  -- T44
-  ('108704bf-bb44-5aeb-afc0-baac70b798a2', 'd4ad3549-2437-5cc9-a122-8a3552589bfb', '42ff4953-df12-5027-bb4d-b7da884fad30', 'Ciencia y Tecnologia', 'Ciclo Superior', 2024, null, 'vencida-perdida', 'Adeuda la trayectoria de 3° año (cursada en 2024). Simplificación del mock: no se detalla el desglose por materia de esta trayectoria histórica (no contamos con el catálogo de Materias vigente en ese año); el checklist real debe completarse al cargar la trayectoria en el sistema definitivo.'),  -- T45
-  ('beef72a4-6936-575d-aded-605123bbb555', 'd4ad3549-2437-5cc9-a122-8a3552589bfb', '2fc308ef-3118-5451-95c0-bd0076aa9163', 'Ciencia y Tecnologia', 'Ciclo Superior', 2025, null, 'vencida-perdida', 'Adeuda la trayectoria de 4° año (cursada en 2025). Simplificación del mock: no se detalla el desglose por materia de esta trayectoria histórica (no contamos con el catálogo de Materias vigente en ese año); el checklist real debe completarse al cargar la trayectoria en el sistema definitivo.'),  -- T46
+  ('38d6cc56-9253-5435-a36c-26b4e9457223', 'd4ad3549-2437-5cc9-a122-8a3552589bfb', '71d9c025-1510-5c43-b004-d6b8b0beea9d', 'Ciencia y Tecnologia', 'Ciclo Basico', 2022, null, 'en curso', 'Adeuda la trayectoria de 1° año (cursada en 2022). Simplificación del mock: no se detalla el desglose por materia de esta trayectoria histórica (no contamos con el catálogo de Materias vigente en ese año); el checklist real debe completarse al cargar la trayectoria en el sistema definitivo.'),  -- T43
+  ('92e73f72-9a44-5158-862f-f9397fb68401', 'd4ad3549-2437-5cc9-a122-8a3552589bfb', 'ac8efb2e-9783-58f2-bb31-e6b1eb09171c', 'Ciencia y Tecnologia', 'Ciclo Basico', 2023, null, 'en curso', 'Adeuda la trayectoria de 2° año (cursada en 2023). Simplificación del mock: no se detalla el desglose por materia de esta trayectoria histórica (no contamos con el catálogo de Materias vigente en ese año); el checklist real debe completarse al cargar la trayectoria en el sistema definitivo.'),  -- T44
+  ('108704bf-bb44-5aeb-afc0-baac70b798a2', 'd4ad3549-2437-5cc9-a122-8a3552589bfb', '42ff4953-df12-5027-bb4d-b7da884fad30', 'Ciencia y Tecnologia', 'Ciclo Superior', 2024, null, 'en curso', 'Adeuda la trayectoria de 3° año (cursada en 2024). Simplificación del mock: no se detalla el desglose por materia de esta trayectoria histórica (no contamos con el catálogo de Materias vigente en ese año); el checklist real debe completarse al cargar la trayectoria en el sistema definitivo.'),  -- T45
+  ('beef72a4-6936-575d-aded-605123bbb555', 'd4ad3549-2437-5cc9-a122-8a3552589bfb', '2fc308ef-3118-5451-95c0-bd0076aa9163', 'Ciencia y Tecnologia', 'Ciclo Superior', 2025, null, 'en curso', 'Adeuda la trayectoria de 4° año (cursada en 2025). Simplificación del mock: no se detalla el desglose por materia de esta trayectoria histórica (no contamos con el catálogo de Materias vigente en ese año); el checklist real debe completarse al cargar la trayectoria en el sistema definitivo.'),  -- T46
   ('9f85143c-9b4f-5e75-bbb2-8de617174831', 'd4ad3549-2437-5cc9-a122-8a3552589bfb', '2fa5ebd4-fba6-5500-a762-298c2bcd373d', 'Ciencia y Tecnologia', 'Ciclo Orientado', 2026, null, 'en curso', null),  -- T47
   ('3f65c0c2-6201-50b5-9ec3-b83197a70403', 'd4ad3549-2437-5cc9-a122-8a3552589bfb', '2fa5ebd4-fba6-5500-a762-298c2bcd373d', 'Ciencias Sociales y Humanidades', 'Ciclo Orientado', 2026, null, 'en curso', null),  -- T48
-  ('b2326ec7-19e0-5e7d-b20c-2355d5200c04', 'd4e3975e-028c-5b56-8053-a9489083b93d', '71d9c025-1510-5c43-b004-d6b8b0beea9d', 'Ciencia y Tecnologia', 'Ciclo Basico', 2022, null, 'vencida-perdida', 'Adeuda la trayectoria de 1° año (cursada en 2022). Simplificación del mock: no se detalla el desglose por materia de esta trayectoria histórica (no contamos con el catálogo de Materias vigente en ese año); el checklist real debe completarse al cargar la trayectoria en el sistema definitivo.'),  -- T49
-  ('33b1966c-5bfd-5eb7-8c5a-377f057a378a', 'd4e3975e-028c-5b56-8053-a9489083b93d', 'ac8efb2e-9783-58f2-bb31-e6b1eb09171c', 'Ciencia y Tecnologia', 'Ciclo Basico', 2023, null, 'vencida-perdida', 'Adeuda la trayectoria de 2° año (cursada en 2023). Simplificación del mock: no se detalla el desglose por materia de esta trayectoria histórica (no contamos con el catálogo de Materias vigente en ese año); el checklist real debe completarse al cargar la trayectoria en el sistema definitivo.'),  -- T50
-  ('e6641761-a97f-53be-bee9-1ea0060e0eb9', 'd4e3975e-028c-5b56-8053-a9489083b93d', '42ff4953-df12-5027-bb4d-b7da884fad30', 'Ciencia y Tecnologia', 'Ciclo Superior', 2024, null, 'vencida-perdida', 'Adeuda la trayectoria de 3° año (cursada en 2024). Simplificación del mock: no se detalla el desglose por materia de esta trayectoria histórica (no contamos con el catálogo de Materias vigente en ese año); el checklist real debe completarse al cargar la trayectoria en el sistema definitivo.'),  -- T51
-  ('1fda726a-4be3-56c6-b067-0ad08f2f92d3', 'd4e3975e-028c-5b56-8053-a9489083b93d', '2fc308ef-3118-5451-95c0-bd0076aa9163', 'Ciencia y Tecnologia', 'Ciclo Superior', 2025, null, 'vencida-perdida', 'Adeuda la trayectoria de 4° año (cursada en 2025). Simplificación del mock: no se detalla el desglose por materia de esta trayectoria histórica (no contamos con el catálogo de Materias vigente en ese año); el checklist real debe completarse al cargar la trayectoria en el sistema definitivo.'),  -- T52
+  ('b2326ec7-19e0-5e7d-b20c-2355d5200c04', 'd4e3975e-028c-5b56-8053-a9489083b93d', '71d9c025-1510-5c43-b004-d6b8b0beea9d', 'Ciencia y Tecnologia', 'Ciclo Basico', 2022, null, 'en curso', 'Adeuda la trayectoria de 1° año (cursada en 2022). Simplificación del mock: no se detalla el desglose por materia de esta trayectoria histórica (no contamos con el catálogo de Materias vigente en ese año); el checklist real debe completarse al cargar la trayectoria en el sistema definitivo.'),  -- T49
+  ('33b1966c-5bfd-5eb7-8c5a-377f057a378a', 'd4e3975e-028c-5b56-8053-a9489083b93d', 'ac8efb2e-9783-58f2-bb31-e6b1eb09171c', 'Ciencia y Tecnologia', 'Ciclo Basico', 2023, null, 'en curso', 'Adeuda la trayectoria de 2° año (cursada en 2023). Simplificación del mock: no se detalla el desglose por materia de esta trayectoria histórica (no contamos con el catálogo de Materias vigente en ese año); el checklist real debe completarse al cargar la trayectoria en el sistema definitivo.'),  -- T50
+  ('e6641761-a97f-53be-bee9-1ea0060e0eb9', 'd4e3975e-028c-5b56-8053-a9489083b93d', '42ff4953-df12-5027-bb4d-b7da884fad30', 'Ciencia y Tecnologia', 'Ciclo Superior', 2024, null, 'en curso', 'Adeuda la trayectoria de 3° año (cursada en 2024). Simplificación del mock: no se detalla el desglose por materia de esta trayectoria histórica (no contamos con el catálogo de Materias vigente en ese año); el checklist real debe completarse al cargar la trayectoria en el sistema definitivo.'),  -- T51
+  ('1fda726a-4be3-56c6-b067-0ad08f2f92d3', 'd4e3975e-028c-5b56-8053-a9489083b93d', '2fc308ef-3118-5451-95c0-bd0076aa9163', 'Ciencia y Tecnologia', 'Ciclo Superior', 2025, null, 'en curso', 'Adeuda la trayectoria de 4° año (cursada en 2025). Simplificación del mock: no se detalla el desglose por materia de esta trayectoria histórica (no contamos con el catálogo de Materias vigente en ese año); el checklist real debe completarse al cargar la trayectoria en el sistema definitivo.'),  -- T52
   ('6f595f04-f8c7-597f-a2af-997639379356', 'd4e3975e-028c-5b56-8053-a9489083b93d', '2fa5ebd4-fba6-5500-a762-298c2bcd373d', 'Ciencia y Tecnologia', 'Ciclo Orientado', 2026, null, 'en curso', null),  -- T53
   ('77bf73bc-38e1-54f1-9ed1-6853ed6cc2e3', 'd4e3975e-028c-5b56-8053-a9489083b93d', '2fa5ebd4-fba6-5500-a762-298c2bcd373d', 'Ciencias Sociales y Humanidades', 'Ciclo Orientado', 2026, null, 'en curso', null),  -- T54
   ('6b18d666-c3a5-5c33-b5c8-3714d4e3756b', '45916471-17e2-509d-b349-5da6e9d2b416', '2fa5ebd4-fba6-5500-a762-298c2bcd373d', 'Ciencia y Tecnologia', 'Ciclo Orientado', 2026, null, 'en curso', null),  -- T55
@@ -674,6 +705,42 @@ insert into public.informes ("id", "fk_alumno", "fk_curso", "fk_materia", "fk_tr
   ('183c8788-1735-5e08-9f51-660c26b6de31', '2087a481-dd22-5fbc-95aa-9d33a0efdc4c', 'd5383f86-c80e-52a4-936c-12eb3d1f338a', null, '0ca70462-253c-53f9-ad6f-eea5aa8b44c5', '2026-09-20', 76.9, 90.0, 50.0, null),  -- Inf3
   ('dd32b920-5566-5a83-a858-76ed6b8a9fa2', '01269d39-751a-5ece-8def-637bb7c61396', 'd5383f86-c80e-52a4-936c-12eb3d1f338a', null, 'b1982930-df52-515a-aa34-daecec9808cf', '2026-09-20', 0.0, 0.0, 0.0, null)  -- Inf4
 ;
+
+-- =====================================================================
+-- Casos de la migración 09 (trayectorias, regularización, pases, SAGE)
+-- =====================================================================
+
+-- 1) Regularización: A202 adeuda 1° de Ciencia y Tecnología (2025). En 2026, cursando 2°2°,
+--    desaprueba la 1ª instancia (mayo) y aprueba la 2ª (septiembre) → 1° queda aprobada.
+insert into public.instancia_regularizacion ("id", "fk_trayectoria", "fecha", "contenidos", "guia_entregada_en", "guia_devuelta_en", "defensa_fecha", "resultado", "nota", "observaciones", "fk_registrado_por") values
+  ('3c9d1f20-6b7e-4a51-8c2d-1e0f9a8b7c61', 'a0a548d9-c241-54c9-8991-5b00f86a5776', '2026-05-20', 'Célula, niveles de organización, método científico.', '2026-05-06', '2026-05-13', '2026-05-20', 'desaprobado', null, 'No pudo explicar los niveles de organización en la defensa.', '1d95c03c-ee61-50dd-95e2-3873e4e9da0a'),  -- InstReg1
+  ('3c9d1f20-6b7e-4a51-8c2d-1e0f9a8b7c62', 'a0a548d9-c241-54c9-8991-5b00f86a5776', '2026-09-15', 'Célula, niveles de organización, método científico.', '2026-09-01', '2026-09-08', '2026-09-15', 'aprobado', 8, null, '1d95c03c-ee61-50dd-95e2-3873e4e9da0a')  -- InstReg2
+;
+insert into public.instancia_docente ("fk_instancia", "fk_personal", "responsable") values
+  ('3c9d1f20-6b7e-4a51-8c2d-1e0f9a8b7c61', '1d95c03c-ee61-50dd-95e2-3873e4e9da0a', true),   -- P4
+  ('3c9d1f20-6b7e-4a51-8c2d-1e0f9a8b7c62', '1d95c03c-ee61-50dd-95e2-3873e4e9da0a', true),   -- P4
+  ('3c9d1f20-6b7e-4a51-8c2d-1e0f9a8b7c62', '2da92f9e-3fcc-569f-9e19-32adbe25bd53', false)   -- P2 participó
+;
+
+-- 2) Pase: A207 llegó en 2026 desde otra escuela con 1° de Ciencia y Tecnología aprobado.
+select public.cargar_trayectorias_externas(
+  '48a8fc8a-2340-5b0d-bbbd-b00768745008', 'Ciencia y Tecnologia', 1::smallint, 1::smallint,
+  'aprobada', 'pase', 'ESRN N° 12 (pase)', '2025-12-12');
+
+-- 3) Egresada con título por FinEs: alumna ficticia que egresó sin título en 2024 y
+--    aprobó de 1° a 5° por el Plan FinEs en 2026 (cargado por el admin, en orden).
+insert into public.alumnos ("id", "dni", "apellido", "nombre", "email_personal", "activo", "observaciones_generales", "fecha_egreso") values
+  ('9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a', '39111222', 'QUIROGA', 'Lucia Belen', null, false, 'Egresó en 2024 adeudando Ciencia y Tecnología; aprobó por FinEs en 2026.', '2024-12-13')  -- A401
+;
+select public.cargar_trayectorias_externas(
+  '9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a', 'Ciencia y Tecnologia', 1::smallint, 5::smallint,
+  'aprobada', 'externa', 'Plan FinEs 2026', '2026-06-30');
+
+-- 4) Forzado por SAGE: a A304 le cargaron 4° de Ciencia y Tecnología como aprobado en SAGE
+--    por error. SAGE manda: se fuerza 4° y quedan aprobados también 1° a 3°.
+select public.forzar_por_sage(
+  'a83f8d03-a47d-56ae-b515-7f5813fdc51d', 'Ciencia y Tecnologia', 4::smallint,
+  'Aprobado en SAGE por error (carga del 2026-03-10). SAGE manda: se replica en la app.');
 
 -- Los inserts del seed dispararon la auditoría: se limpia para que la bitácora
 -- empiece vacía y solo refleje cambios reales hechos a partir de ahora.
