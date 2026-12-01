@@ -10,10 +10,11 @@ async function rpc<T>(nombre: string, params: Record<string, unknown>): Promise<
   return data as T;
 }
 
-export async function abrirClase(cursoId: string, materiaId: string): Promise<ClaseAbierta> {
+// fecha (AAAA-MM-DD) solo para el admin (cargas atrasadas); sin fecha = hoy.
+export async function abrirClase(cursoId: string, materiaId: string, fecha?: string): Promise<ClaseAbierta> {
   const filas = await rpc<{ clase_id: string | null; puede_cargar: boolean; fecha: string }[]>(
     'abrir_clase',
-    { p_curso: cursoId, p_materia: materiaId }
+    { p_curso: cursoId, p_materia: materiaId, p_fecha: fecha ?? null }
   );
   const f = filas[0];
   return { claseId: f?.clase_id ?? null, puedeCargar: !!f?.puede_cargar, fecha: f?.fecha ?? '' };
@@ -33,8 +34,12 @@ type FilaRpc = {
   adeuda_area: boolean;
 };
 
-export async function listaAsistencia(cursoId: string, materiaId: string): Promise<FilaAsistencia[]> {
-  const filas = await rpc<FilaRpc[]>('lista_asistencia', { p_curso: cursoId, p_materia: materiaId });
+export async function listaAsistencia(cursoId: string, materiaId: string, fecha?: string): Promise<FilaAsistencia[]> {
+  const filas = await rpc<FilaRpc[]>('lista_asistencia', {
+    p_curso: cursoId,
+    p_materia: materiaId,
+    p_fecha: fecha ?? null,
+  });
   return filas.map((f) => ({
     fkAlumno: f.fk_alumno,
     apellido: f.apellido,
@@ -50,21 +55,34 @@ export async function listaAsistencia(cursoId: string, materiaId: string): Promi
   }));
 }
 
-export function marcarAsistencia(claseId: string, alumnoId: string, presente: boolean) {
-  return rpc('marcar_asistencia', { p_clase: claseId, p_alumno: alumnoId, p_presente: presente });
+// hora (HH:MM) solo para el admin; sin hora = la del servidor.
+export function marcarAsistencia(claseId: string, alumnoId: string, presente: boolean, hora?: string) {
+  return rpc('marcar_asistencia', {
+    p_clase: claseId,
+    p_alumno: alumnoId,
+    p_presente: presente,
+    p_hora: hora ?? null,
+  });
 }
 
-export function registrarSalida(claseId: string, alumnoId: string, motivo: MotivoSalida, otroMotivo?: string) {
+export function registrarSalida(
+  claseId: string,
+  alumnoId: string,
+  motivo: MotivoSalida,
+  otroMotivo?: string,
+  hora?: string
+) {
   return rpc('registrar_salida', {
     p_clase: claseId,
     p_alumno: alumnoId,
     p_motivo: motivo,
     p_otro_motivo: otroMotivo ?? null,
+    p_hora: hora ?? null,
   });
 }
 
-export function registrarRegreso(claseId: string, alumnoId: string) {
-  return rpc('registrar_regreso', { p_clase: claseId, p_alumno: alumnoId });
+export function registrarRegreso(claseId: string, alumnoId: string, hora?: string) {
+  return rpc('registrar_regreso', { p_clase: claseId, p_alumno: alumnoId, p_hora: hora ?? null });
 }
 
 export function marcarTrabaja(claseId: string, alumnoId: string, trabaja: boolean) {
