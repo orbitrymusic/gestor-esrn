@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, FlatList, StyleSheet, SafeAreaView } from 'react-native';
+import { View, Text, FlatList, StyleSheet, SafeAreaView, ActivityIndicator } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useSession } from '../../features/auth/session.provider';
 import { useMateriasPorDocente } from '../../features/materias/useMateriasPorDocente';
@@ -10,11 +10,11 @@ import type { MateriaDictada } from '../../features/materias/materias.types';
 
 export default function TeacherHome() {
   const { user, logout } = useSession();
-  const { materias } = useMateriasPorDocente();
+  const { materias, isLoading, error, recargar } = useMateriasPorDocente();
   const router = useRouter();
 
-  const handleLogout = () => {
-    logout();
+  const handleLogout = async () => {
+    await logout();
     router.replace('/');
   };
 
@@ -33,21 +33,35 @@ export default function TeacherHome() {
         </Text>
       </View>
 
-      <FlatList
-        data={materias}
-        keyExtractor={(item) => item.asignacionId}
-        contentContainerStyle={styles.listContent}
-        ListEmptyComponent={
-          <Text style={styles.empty}>No tenés materias asignadas todavía.</Text>
-        }
-        renderItem={({ item }) => (
-          <Card onPress={() => handlePressMateria(item)}>
-            <Text style={styles.materiaNombre}>{item.nombreMateria}</Text>
-            <Text style={styles.cursoLabel}>{item.cursoLabel}</Text>
-            <Text style={styles.area}>{item.areaAsignatura}</Text>
-          </Card>
-        )}
-      />
+      {isLoading ? (
+        <ActivityIndicator style={styles.loader} size="large" color={theme.colors.primary} />
+      ) : error ? (
+        <View style={styles.listContent}>
+          <Text style={styles.error}>{error}</Text>
+          <AppButton title="Reintentar" variant="secondary" onPress={recargar} />
+        </View>
+      ) : (
+        <FlatList
+          data={materias}
+          keyExtractor={(item) => item.asignacionId}
+          contentContainerStyle={styles.listContent}
+          ListEmptyComponent={
+            <Text style={styles.empty}>No tenés materias asignadas todavía.</Text>
+          }
+          renderItem={({ item }) => (
+            <Card onPress={() => handlePressMateria(item)}>
+              <Text style={styles.materiaNombre}>{item.nombreMateria}</Text>
+              <Text style={styles.cursoLabel}>{item.cursoLabel}</Text>
+              <Text style={styles.area}>{item.areaAsignatura}</Text>
+              <View style={[styles.badge, item.aCargo ? styles.badgeCargo : styles.badgeConsulta]}>
+                <Text style={styles.badgeText}>
+                  {item.esSuplencia ? 'Suplencia · a cargo' : item.aCargo ? 'A cargo' : 'Solo consulta'}
+                </Text>
+              </View>
+            </Card>
+          )}
+        />
+      )}
 
       <View style={styles.footer}>
         <AppButton title="Cerrar sesión" variant="danger" onPress={handleLogout} />
@@ -61,10 +75,22 @@ const styles = StyleSheet.create({
   header: { padding: theme.spacing.lg },
   title: { fontSize: theme.typography.title, fontWeight: '700', color: theme.colors.text },
   subtitle: { fontSize: theme.typography.subtitle, color: theme.colors.muted, marginTop: theme.spacing.xs },
+  loader: { marginTop: 40 },
   listContent: { paddingHorizontal: theme.spacing.lg },
   empty: { color: theme.colors.muted, fontSize: theme.typography.body, marginTop: theme.spacing.lg },
+  error: { color: theme.colors.danger, fontSize: theme.typography.body, marginBottom: theme.spacing.md },
   materiaNombre: { fontSize: theme.typography.subtitle, fontWeight: '700', color: theme.colors.text },
   cursoLabel: { fontSize: theme.typography.body, color: theme.colors.primary, marginTop: 2, fontWeight: '600' },
   area: { fontSize: theme.typography.small, color: theme.colors.muted, marginTop: 2 },
+  badge: {
+    alignSelf: 'flex-start',
+    paddingHorizontal: theme.spacing.sm,
+    paddingVertical: 2,
+    borderRadius: theme.radius.sm,
+    marginTop: theme.spacing.xs,
+  },
+  badgeCargo: { backgroundColor: theme.colors.badgeProfesorBg },
+  badgeConsulta: { backgroundColor: theme.colors.badgeAdminBg },
+  badgeText: { fontSize: theme.typography.small, fontWeight: '700', color: theme.colors.text },
   footer: { padding: theme.spacing.lg },
 });

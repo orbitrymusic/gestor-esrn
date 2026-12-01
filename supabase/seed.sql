@@ -742,6 +742,37 @@ select public.forzar_por_sage(
   'a83f8d03-a47d-56ae-b515-7f5813fdc51d', 'Ciencia y Tecnologia', 4::smallint,
   'Aprobado en SAGE por error (carga del 2026-03-10). SAGE manda: se replica en la app.');
 
+-- =====================================================================
+-- Usuarios de prueba de Supabase Auth (migración 10) · SOLO DESARROLLO LOCAL
+-- =====================================================================
+-- Un usuario por cada fila de personal, con su email y la contraseña
+--   gestor2026
+-- El id del usuario de Auth es el mismo uuid que su fila de personal (solo para
+-- que el seed sea simple). Los campos *_token van como '' porque el servicio de
+-- login de Supabase falla si quedan en null.
+insert into auth.users (
+  instance_id, id, aud, role, email, encrypted_password, email_confirmed_at,
+  raw_app_meta_data, raw_user_meta_data, created_at, updated_at,
+  confirmation_token, recovery_token, email_change_token_new, email_change
+)
+select '00000000-0000-0000-0000-000000000000', p.id, 'authenticated', 'authenticated',
+       p.email, extensions.crypt('gestor2026', extensions.gen_salt('bf')), now(),
+       '{"provider":"email","providers":["email"]}'::jsonb, '{}'::jsonb, now(), now(),
+       '', '', '', ''
+  from public.personal p
+ where p.email is not null;
+
+insert into auth.identities (
+  id, user_id, provider_id, identity_data, provider, last_sign_in_at, created_at, updated_at
+)
+select gen_random_uuid(), p.id, p.id::text,
+       jsonb_build_object('sub', p.id::text, 'email', p.email, 'email_verified', true),
+       'email', now(), now(), now()
+  from public.personal p
+ where p.email is not null;
+
+update public.personal set auth_user_id = id where email is not null;
+
 -- Los inserts del seed dispararon la auditoría: se limpia para que la bitácora
 -- empiece vacía y solo refleje cambios reales hechos a partir de ahora.
 truncate table public.audit_log restart identity;

@@ -1,16 +1,12 @@
 import type { Rol } from '../../lib/data/mock/types';
 
-// Usuario de sesión: un subconjunto de Personal, sin datos sensibles
-// (en esta fase mock no hay contraseña; eso lo va a resolver Supabase Auth).
+// Usuario de sesión: la fila de Personal del usuario logueado en Supabase Auth,
+// sin datos sensibles (DNI, teléfono, dirección).
 export type SessionUser = {
-  id: string;
+  id: string; // id de la fila de personal (no el de Auth)
   nombre: string;
   apellido: string;
+  email: string | null;
   rol: Rol;
   area_del_personal: string;
-};
-
-export type SessionState = {
-  user: SessionUser | null;
-  isLoading: boolean;
 };

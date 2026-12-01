@@ -1,85 +1,174 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
-  FlatList,
+  TextInput,
   StyleSheet,
   SafeAreaView,
+  Pressable,
   ActivityIndicator,
+  KeyboardAvoidingView,
+  Platform,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useSession } from '../features/auth/session.provider';
-import { listLoginableUsers } from '../features/auth/auth.service';
-import { Card } from '../components/ui/Card';
+import { enviarRecuperacion } from '../features/auth/auth.service';
+import { AppButton } from '../components/ui/AppButton';
 import { theme } from '../constants/theme';
 
 export default function LoginScreen() {
-  const { login, isLoading } = useSession();
+  const { login } = useSession();
   const router = useRouter();
-  const usuarios = listLoginableUsers();
 
-  const handleLogin = async (personalId: string) => {
-    await login(personalId);
-    router.replace('/'); // vuelve a "/" para que el redirect por rol haga su trabajo
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [enviando, setEnviando] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [aviso, setAviso] = useState<string | null>(null);
+
+  const handleLogin = async () => {
+    setError(null);
+    setAviso(null);
+    if (!email.trim() || !password) {
+      setError('Completá tu email y tu contraseña.');
+      return;
+    }
+    setEnviando(true);
+    try {
+      await login(email, password);
+      router.replace('/'); // "/" redirige según el rol (admin o profesor)
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'No se pudo iniciar sesión.');
+    } finally {
+      setEnviando(false);
+    }
+  };
+
+  const handleOlvide = async () => {
+    setError(null);
+    setAviso(null);
+    if (!email.trim()) {
+      setError('Escribí tu email arriba y volvé a tocar "¿Olvidaste tu contraseña?".');
+      return;
+    }
+    setEnviando(true);
+    try {
+      await enviarRecuperacion(email);
+      setAviso('Si el email está registrado, te enviamos un correo para elegir una nueva contraseña.');
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'No se pudo enviar el correo.');
+    } finally {
+      setEnviando(false);
+    }
+  };
+
+  const handleNuevoDocente = () => {
+    setError(null);
+    setAviso('Próximamente: el registro de docentes nuevos con aprobación del administrador.');
   };
 
   return (
     <SafeAreaView style={styles.container}>
-      <View style={styles.header}>
+      <KeyboardAvoidingView
+        style={styles.inner}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      >
         <Text style={styles.title}>GestorESRN</Text>
-        <Text style={styles.subtitle}>
-          Fase de prueba: elegí con qué usuario querés ingresar (todavía sin contraseña).
-        </Text>
-      </View>
+        <Text style={styles.subtitle}>Ingresá con tu email y contraseña</Text>
 
-      {isLoading ? (
-        <ActivityIndicator style={styles.loader} size="large" color={theme.colors.primary} />
-      ) : (
-        <FlatList
-          data={usuarios}
-          keyExtractor={(item) => item.id}
-          contentContainerStyle={styles.listContent}
-          renderItem={({ item }) => (
-            <Card onPress={() => handleLogin(item.id)}>
-              <Text style={styles.name}>
-                {item.apellido}, {item.nombre}
-              </Text>
-              <View
-                style={[
-                  styles.badge,
-                  item.rol === 'admin' ? styles.badgeAdmin : styles.badgeProfesor,
-                ]}
-              >
-                <Text style={styles.badgeText}>
-                  {item.rol === 'admin' ? 'Admin' : 'Profesor'}
-                </Text>
-              </View>
-              <Text style={styles.area}>{item.area_del_personal}</Text>
-            </Card>
-          )}
+        <Text style={styles.label}>Email</Text>
+        <TextInput
+          style={styles.input}
+          value={email}
+          onChangeText={setEmail}
+          placeholder="nombre@escuela.edu.ar"
+          placeholderTextColor={theme.colors.muted}
+          autoCapitalize="none"
+          autoCorrect={false}
+          keyboardType="email-address"
+          textContentType="emailAddress"
+          autoComplete="email"
+          editable={!enviando}
         />
-      )}
+
+        <Text style={styles.label}>Contraseña</Text>
+        <TextInput
+          style={styles.input}
+          value={password}
+          onChangeText={setPassword}
+          placeholder="Tu contraseña"
+          placeholderTextColor={theme.colors.muted}
+          secureTextEntry
+          textContentType="password"
+          autoComplete="password"
+          editable={!enviando}
+          onSubmitEditing={handleLogin}
+        />
+
+        {error && <Text style={styles.error}>{error}</Text>}
+        {aviso && <Text style={styles.aviso}>{aviso}</Text>}
+
+        <View style={styles.button}>
+          {enviando ? (
+            <ActivityIndicator size="large" color={theme.colors.primary} />
+          ) : (
+            <AppButton title="Ingresar" onPress={handleLogin} />
+          )}
+        </View>
+
+        <Pressable onPress={handleOlvide} disabled={enviando} style={styles.link}>
+          <Text style={styles.linkText}>¿Olvidaste tu contraseña?</Text>
+        </Pressable>
+
+        <Pressable onPress={handleNuevoDocente} disabled={enviando} style={styles.link}>
+          <Text style={styles.linkMuted}>
+            ¿Sos docente nuevo? <Text style={styles.linkText}>Creá tu cuenta</Text>
+          </Text>
+        </Pressable>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: theme.colors.background },
-  header: { padding: theme.spacing.lg },
-  title: { fontSize: theme.typography.title, fontWeight: '700', color: theme.colors.text },
-  subtitle: { fontSize: theme.typography.small, color: theme.colors.muted, marginTop: theme.spacing.xs },
-  loader: { marginTop: 40 },
-  listContent: { paddingHorizontal: theme.spacing.lg },
-  name: { fontSize: theme.typography.subtitle, fontWeight: '700', color: theme.colors.text },
-  area: { fontSize: theme.typography.small, color: theme.colors.muted, marginTop: 2 },
-  badge: {
-    alignSelf: 'flex-start',
-    paddingHorizontal: theme.spacing.sm,
-    paddingVertical: 2,
-    borderRadius: theme.radius.sm,
-    marginTop: theme.spacing.xs,
+  inner: {
+    flex: 1,
+    justifyContent: 'center',
+    padding: theme.spacing.lg,
+    width: '100%',
+    maxWidth: 440,
+    alignSelf: 'center',
   },
-  badgeAdmin: { backgroundColor: theme.colors.badgeAdminBg },
-  badgeProfesor: { backgroundColor: theme.colors.badgeProfesorBg },
-  badgeText: { fontSize: theme.typography.small, fontWeight: '700', color: theme.colors.text },
+  title: { fontSize: 30, fontWeight: '800', color: theme.colors.primary, textAlign: 'center' },
+  subtitle: {
+    fontSize: theme.typography.body,
+    color: theme.colors.muted,
+    textAlign: 'center',
+    marginTop: theme.spacing.xs,
+    marginBottom: theme.spacing.lg,
+  },
+  label: {
+    fontSize: theme.typography.small,
+    fontWeight: '700',
+    color: theme.colors.text,
+    marginTop: theme.spacing.sm,
+    marginBottom: 4,
+  },
+  input: {
+    backgroundColor: theme.colors.surface,
+    borderWidth: 1,
+    borderColor: theme.colors.border,
+    borderRadius: theme.radius.md,
+    paddingHorizontal: theme.spacing.md,
+    paddingVertical: 12,
+    fontSize: theme.typography.body,
+    color: theme.colors.text,
+  },
+  error: { color: theme.colors.danger, marginTop: theme.spacing.md, fontSize: theme.typography.body },
+  aviso: { color: theme.colors.success, marginTop: theme.spacing.md, fontSize: theme.typography.body },
+  button: { marginTop: theme.spacing.lg, minHeight: 46, justifyContent: 'center' },
+  link: { marginTop: theme.spacing.md, alignItems: 'center' },
+  linkText: { color: theme.colors.primary, fontWeight: '700', fontSize: theme.typography.body },
+  linkMuted: { color: theme.colors.muted, fontSize: theme.typography.body },
 });

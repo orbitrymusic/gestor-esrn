@@ -1,15 +1,29 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, Text, StyleSheet, SafeAreaView } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
-import { MATERIAS } from '../../../../../../lib/data/mock/materias';
-import { CURSOS } from '../../../../../../lib/data/mock/cursos';
+import { supabase } from '../../../../../../lib/supabase/client';
 import { theme } from '../../../../../../constants/theme';
 
 export default function AsistenciaScreen() {
   const { cursoId, materiaId } = useLocalSearchParams<{ cursoId: string; materiaId: string }>();
+  const [titulo, setTitulo] = useState('');
 
-  const materia = MATERIAS.find((m) => m.id === materiaId);
-  const curso = CURSOS.find((c) => c.id === cursoId);
+  // Nombre de la materia y del curso, leídos de la base.
+  useEffect(() => {
+    let montado = true;
+    Promise.all([
+      supabase.from('materias').select('nombre').eq('id', materiaId).maybeSingle(),
+      supabase.from('cursos').select('agrupamiento, turno').eq('id', cursoId).maybeSingle(),
+    ]).then(([m, c]) => {
+      if (!montado) return;
+      const materia = m.data?.nombre ?? 'Materia';
+      const curso = c.data ? `${c.data.agrupamiento} ${c.data.turno}` : 'Curso';
+      setTitulo(`${materia} — ${curso}`);
+    });
+    return () => {
+      montado = false;
+    };
+  }, [cursoId, materiaId]);
 
   return (
     <SafeAreaView style={styles.container}>
@@ -17,9 +31,7 @@ export default function AsistenciaScreen() {
         <Text style={styles.badgeText}>Próximamente</Text>
       </View>
       <Text style={styles.title}>Pantalla de Asistencia</Text>
-      <Text style={styles.subtitle}>
-        {materia?.nombre ?? materiaId} — {curso ? `${curso.agrupamiento} ${curso.turno}` : cursoId}
-      </Text>
+      <Text style={styles.subtitle}>{titulo}</Text>
       <Text style={styles.hint}>
         Acá va a vivir la carga de Presente / Salida-Regreso / No trabaja / Participa,
         con la lógica de Clase_Dictada y el cálculo automático de Tarde.
