@@ -33,6 +33,13 @@ export default function TeacherHome() {
         </Text>
       </View>
 
+      <View style={styles.listContent}>
+        <Card onPress={() => router.push('/teacher/area')}>
+          <Text style={styles.materiaNombre}>📊 Consultar mi área</Text>
+          <Text style={styles.area}>Cursos del área por turno, asistencia, cuatrimestres y trayectorias.</Text>
+        </Card>
+      </View>
+
       {isLoading ? (
         <ActivityIndicator style={styles.loader} size="large" color={theme.colors.primary} />
       ) : error ? (

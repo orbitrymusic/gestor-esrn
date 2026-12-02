@@ -742,6 +742,24 @@ select public.forzar_por_sage(
   'a83f8d03-a47d-56ae-b515-7f5813fdc51d', 'Ciencia y Tecnologia', 4::smallint,
   'Aprobado en SAGE por error (carga del 2026-03-10). SAGE manda: se replica en la app.');
 
+-- 5) Cuatrimestres aprobados (migración 14) en Ciencia y Tecnología de 1°2° Tarde 2026:
+--    ARAYA, MANRIQUEZ y ABDALA aprobaron el 1° cuatrimestre de Biología y de TTC
+--    (→ 1° cuatrimestre del área aprobado). MANRIQUEZ también aprobó el 2° de las dos.
+update public.trayectoria_materia tm
+   set primer_cuat_aprobado = '2026-07-08'
+  from public.trayectoria t
+ where tm.fk_trayectoria = t.id
+   and t.fk_curso = 'd5383f86-c80e-52a4-936c-12eb3d1f338a' and t.area = 'Ciencia y Tecnologia'
+   and t.fk_alumno in ('0d952944-78ee-5108-b249-93c72fc8bb5b',   -- A102 ARAYA
+                       '2087a481-dd22-5fbc-95aa-9d33a0efdc4c',   -- A104 MANRIQUEZ
+                       '9657455a-09dd-5252-9950-e27c0b589e42');  -- A107 ABDALA
+update public.trayectoria_materia tm
+   set segundo_cuat_aprobado = '2026-11-20', aprobada = true, fecha_aprobacion_materia = '2026-11-20'
+  from public.trayectoria t
+ where tm.fk_trayectoria = t.id
+   and t.fk_curso = 'd5383f86-c80e-52a4-936c-12eb3d1f338a' and t.area = 'Ciencia y Tecnologia'
+   and t.fk_alumno = '2087a481-dd22-5fbc-95aa-9d33a0efdc4c';     -- A104 MANRIQUEZ
+
 -- =====================================================================
 -- Usuarios de prueba de Supabase Auth (migración 10) · SOLO DESARROLLO LOCAL
 -- =====================================================================
