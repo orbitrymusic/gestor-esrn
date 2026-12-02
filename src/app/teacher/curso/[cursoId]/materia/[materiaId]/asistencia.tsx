@@ -31,6 +31,12 @@ export default function AsistenciaScreen() {
         materiaId={materiaId}
         onSalida={(f, claseId) => irAAlumno(f, claseId, true)}
         onInfo={(f, claseId) => irAAlumno(f, claseId, false)}
+        onTps={(titulo) =>
+          router.push({
+            pathname: '/teacher/curso/[cursoId]/materia/[materiaId]/tps',
+            params: { cursoId, materiaId, titulo },
+          })
+        }
       />
     </SafeAreaView>
   );

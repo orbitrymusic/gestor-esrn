@@ -42,9 +42,10 @@ type Props = {
   // Salida: abrir la elección de motivo (obligatorio). hora solo en modo admin.
   onSalida: (fila: FilaAsistencia, claseId: string, hora?: string) => void;
   onInfo?: (fila: FilaAsistencia, claseId: string | null) => void; // sin onInfo no se muestra el botón
+  onTps?: (titulo: string) => void; // sin onTps no se muestra el acceso a los TPs
 };
 
-export function AsistenciaLista({ cursoId, materiaId, fecha, modoAdmin, onSalida, onInfo }: Props) {
+export function AsistenciaLista({ cursoId, materiaId, fecha, modoAdmin, onSalida, onInfo, onTps }: Props) {
   const [titulo, setTitulo] = useState('');
   const [clase, setClase] = useState<ClaseAbierta | null>(null);
   const [filas, setFilas] = useState<FilaAsistencia[]>([]);
@@ -129,6 +130,12 @@ export function AsistenciaLista({ cursoId, materiaId, fecha, modoAdmin, onSalida
           {' · '}
           {filas.filter((f) => f.presente).length} presentes de {filas.length}
         </Text>
+
+        {onTps && (
+          <Pressable onPress={() => onTps(titulo)} style={styles.tpsBoton}>
+            <Text style={styles.tpsTxt}>📚 Trabajos prácticos</Text>
+          </Pressable>
+        )}
 
         {modoAdmin && puedeCargar && (
           <View style={styles.adminBox}>
@@ -262,6 +269,17 @@ const styles = StyleSheet.create({
   header: { paddingHorizontal: theme.spacing.md, paddingTop: theme.spacing.lg, paddingBottom: theme.spacing.sm },
   title: { fontSize: 20, fontWeight: '700', color: theme.colors.text },
   subtitle: { fontSize: theme.typography.body, color: theme.colors.muted, marginTop: 2 },
+  tpsBoton: {
+    alignSelf: 'flex-start',
+    marginTop: theme.spacing.sm,
+    borderWidth: 1.5,
+    borderColor: theme.colors.primary,
+    borderRadius: 18,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    backgroundColor: 'white',
+  },
+  tpsTxt: { color: theme.colors.primary, fontWeight: '800', fontSize: theme.typography.small },
   adminBox: {
     marginTop: theme.spacing.sm,
     flexDirection: 'row',
