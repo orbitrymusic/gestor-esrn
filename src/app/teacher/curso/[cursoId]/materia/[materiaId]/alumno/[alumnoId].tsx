@@ -2,6 +2,7 @@ import React, { useCallback, useState } from 'react';
 import { View, Text, StyleSheet, SafeAreaView, ScrollView, ActivityIndicator } from 'react-native';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { theme } from '../../../../../../../constants/theme';
+import { BotonVolver } from '../../../../../../../components/ui/BotonVolver';
 import { AppButton } from '../../../../../../../components/ui/AppButton';
 import { MotivoSalidaForm } from '../../../../../../../components/asistencia/MotivoSalidaForm';
 import { FichaAlumnoVista } from '../../../../../../../components/alumnos/FichaAlumnoVista';
@@ -39,6 +40,7 @@ export default function AlumnoScreen() {
     return (
       <SafeAreaView style={styles.container}>
         <View style={styles.contenido}>
+          <BotonVolver />
           <Text style={styles.title}>{nombre}</Text>
           <MotivoSalidaForm
             claseId={clase}
@@ -54,6 +56,7 @@ export default function AlumnoScreen() {
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView contentContainerStyle={styles.contenido}>
+        <BotonVolver />
         <Text style={styles.title}>{nombre}</Text>
         {error && <Text style={styles.error}>{error}</Text>}
         {!ficha && !error && <ActivityIndicator style={{ marginTop: 30 }} size="large" color={theme.colors.primary} />}

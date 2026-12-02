@@ -4,6 +4,7 @@ import React, { useCallback, useState } from 'react';
 import { View, Text, StyleSheet, SafeAreaView, ScrollView, Pressable, ActivityIndicator } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { theme } from '../../../constants/theme';
+import { BotonVolver } from '../../../components/ui/BotonVolver';
 import { AppButton } from '../../../components/ui/AppButton';
 import { areasDelDocente, cursosDelArea, type CursoArea } from '../../../features/dashboards/dashboards.service';
 
@@ -72,6 +73,7 @@ export default function AreaScreen() {
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView contentContainerStyle={styles.contenido}>
+        <BotonVolver etiqueta="Mis materias" />
         <Text style={styles.title}>Mi área</Text>
         {areas.length > 1 && (
           <View style={styles.chips}>

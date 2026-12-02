@@ -175,8 +175,10 @@ const styles = StyleSheet.create({
   curso: { fontSize: theme.typography.body, color: theme.colors.primary, fontWeight: '600', marginTop: 2 },
   alertaArea: {
     marginTop: theme.spacing.sm,
-    backgroundColor: theme.colors.danger,
-    color: 'white',
+    backgroundColor: '#FEE2E2',
+    borderWidth: 1,
+    borderColor: '#F87171',
+    color: '#B91C1C',
     fontWeight: '800',
     padding: theme.spacing.sm,
     borderRadius: theme.radius.sm,

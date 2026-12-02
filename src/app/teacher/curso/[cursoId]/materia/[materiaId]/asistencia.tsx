@@ -1,7 +1,8 @@
 import React from 'react';
-import { SafeAreaView, StyleSheet } from 'react-native';
+import { SafeAreaView, StyleSheet, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { theme } from '../../../../../../constants/theme';
+import { BotonVolver } from '../../../../../../components/ui/BotonVolver';
 import { AsistenciaLista } from '../../../../../../components/asistencia/AsistenciaLista';
 import type { FilaAsistencia } from '../../../../../../features/asistencia/asistencia.types';
 
@@ -26,6 +27,9 @@ export default function AsistenciaScreen() {
 
   return (
     <SafeAreaView style={styles.container}>
+      <View style={styles.arriba}>
+        <BotonVolver etiqueta="Mis materias" />
+      </View>
       <AsistenciaLista
         cursoId={cursoId}
         materiaId={materiaId}
@@ -44,4 +48,5 @@ export default function AsistenciaScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: theme.colors.background },
+  arriba: { paddingHorizontal: theme.spacing.md, paddingTop: theme.spacing.sm },
 });

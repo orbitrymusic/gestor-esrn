@@ -4,6 +4,7 @@ import React, { useCallback, useState } from 'react';
 import { View, Text, StyleSheet, SafeAreaView, ScrollView, Pressable, ActivityIndicator } from 'react-native';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { theme } from '../../../../../constants/theme';
+import { BotonVolver } from '../../../../../components/ui/BotonVolver';
 import { AppButton } from '../../../../../components/ui/AppButton';
 import { dashboardCurso, type DashboardCurso } from '../../../../../features/dashboards/dashboards.service';
 
@@ -37,6 +38,7 @@ export default function DashboardCursoScreen() {
   if (!d) {
     return (
       <SafeAreaView style={styles.container}>
+        <View style={{ padding: theme.spacing.lg }}><BotonVolver /></View>
         {error ? <Text style={[styles.error, { margin: 24 }]}>{error}</Text> : (
           <ActivityIndicator style={{ marginTop: 40 }} size="large" color={theme.colors.primary} />
         )}
@@ -49,6 +51,7 @@ export default function DashboardCursoScreen() {
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView contentContainerStyle={styles.contenido}>
+        <BotonVolver etiqueta="Mi área" />
         <Text style={styles.title}>{d.curso}</Text>
         <Text style={styles.subtitle}>{d.area}</Text>
 
@@ -135,11 +138,11 @@ const styles = StyleSheet.create({
   tabla: { borderWidth: 1, borderColor: theme.colors.border, borderRadius: theme.radius.md, overflow: 'hidden', backgroundColor: theme.colors.surface },
   filaTabla: { flexDirection: 'row', alignItems: 'center', paddingVertical: 8, paddingHorizontal: theme.spacing.sm, borderBottomWidth: 1, borderBottomColor: theme.colors.background },
   cabecera: { backgroundColor: theme.colors.background },
-  filaRoja: { backgroundColor: '#DC2626' },
+  filaRoja: { backgroundColor: '#FEE2E2' }, // adeuda trayectoria: rojo suave
   th: { flex: 1, fontSize: 11, fontWeight: '800', color: theme.colors.text, textAlign: 'center' },
   td: { flex: 1, fontSize: theme.typography.small, color: theme.colors.text, textAlign: 'center' },
   tdCentro: { flex: 1, alignItems: 'center' },
-  blanco: { color: 'white', fontWeight: '700' },
+  blanco: { color: '#7F1D1D', fontWeight: '700' },
   si: { fontSize: 11, fontWeight: '800', paddingHorizontal: 8, paddingVertical: 2, borderRadius: 8, overflow: 'hidden' },
   siOk: { backgroundColor: '#DCFCE7', color: theme.colors.success },
   siNo: { backgroundColor: '#F1F5F9', color: theme.colors.muted },

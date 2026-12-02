@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { theme } from '../../../../../../../constants/theme';
+import { BotonVolver } from '../../../../../../../components/ui/BotonVolver';
 import { Card } from '../../../../../../../components/ui/Card';
 import { AppButton } from '../../../../../../../components/ui/AppButton';
 import { crearTp, listaTps, puedeCargar, type ResumenTp } from '../../../../../../../features/tps/tps.service';
@@ -82,6 +83,7 @@ export default function TpsScreen() {
         contentContainerStyle={styles.contenido}
         ListHeaderComponent={
           <View>
+            <BotonVolver etiqueta="Asistencia" />
             <Text style={styles.title}>Trabajos prácticos</Text>
             {!!titulo && <Text style={styles.subtitle}>{titulo}</Text>}
 

@@ -324,11 +324,12 @@ const styles = StyleSheet.create({
     padding: theme.spacing.sm,
     marginBottom: theme.spacing.sm,
   },
-  cardRoja: { backgroundColor: '#DC2626', borderColor: '#991B1B' },
+  // Adeuda trayectoria: rojo suave para que se sigan viendo los íconos y sus rebordes.
+  cardRoja: { backgroundColor: '#FEE2E2', borderColor: '#F87171', borderWidth: 2 },
   fila: { flexDirection: 'row', alignItems: 'center' },
   apellido: { fontSize: 13, fontWeight: '800', color: theme.colors.text },
   nombre: { fontSize: 12, color: theme.colors.text },
-  textoBlanco: { color: 'white' },
+  textoBlanco: { color: '#7F1D1D' }, // texto sobre la tarjeta roja suave
   celda: { flex: 1, alignItems: 'center' },
   mini: { fontSize: 10, color: theme.colors.text, marginTop: 3, textAlign: 'center' },
   check: {
@@ -369,5 +370,5 @@ const styles = StyleSheet.create({
     backgroundColor: 'white',
   },
   infoTxt: { fontSize: 11, fontWeight: '800', color: theme.colors.text },
-  adeuda: { color: 'white', fontSize: 11, fontWeight: '700', marginTop: 4, textAlign: 'center' },
+  adeuda: { color: '#B91C1C', fontSize: 11, fontWeight: '700', marginTop: 4, textAlign: 'center' },
 });

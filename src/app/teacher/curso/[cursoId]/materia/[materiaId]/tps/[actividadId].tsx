@@ -7,6 +7,7 @@ import React, { useCallback, useState } from 'react';
 import { View, Text, StyleSheet, SafeAreaView, FlatList, Pressable, ActivityIndicator } from 'react-native';
 import { useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { theme } from '../../../../../../../constants/theme';
+import { BotonVolver } from '../../../../../../../components/ui/BotonVolver';
 import {
   entregasTp,
   puedeCargar,
@@ -97,6 +98,7 @@ export default function EntregasTpScreen() {
         contentContainerStyle={styles.contenido}
         ListHeaderComponent={
           <View style={{ marginBottom: theme.spacing.md }}>
+            <BotonVolver etiqueta="Trabajos prácticos" />
             <Text style={styles.title}>{nombreTp}</Text>
             <Text style={styles.subtitle}>
               {filas.length} alumnos · {adeudan} lo adeudan (pendiente o devuelto)

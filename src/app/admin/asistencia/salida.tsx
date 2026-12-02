@@ -3,6 +3,7 @@ import React from 'react';
 import { Text, StyleSheet, SafeAreaView } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { theme } from '../../../constants/theme';
+import { BotonVolver } from '../../../components/ui/BotonVolver';
 import { MotivoSalidaForm } from '../../../components/asistencia/MotivoSalidaForm';
 
 export default function SalidaAtrasadaScreen() {
@@ -16,6 +17,7 @@ export default function SalidaAtrasadaScreen() {
 
   return (
     <SafeAreaView style={styles.container}>
+      <BotonVolver />
       <Text style={styles.title}>{nombre}</Text>
       <MotivoSalidaForm
         claseId={clase}

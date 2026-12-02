@@ -5,6 +5,7 @@ import React, { useCallback, useState } from 'react';
 import { View, Text, StyleSheet, SafeAreaView, ScrollView, Pressable, ActivityIndicator } from 'react-native';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { theme } from '../../../../../constants/theme';
+import { BotonVolver } from '../../../../../components/ui/BotonVolver';
 import { AppButton } from '../../../../../components/ui/AppButton';
 import {
   dashboardMateria,
@@ -50,6 +51,7 @@ export default function DashboardMateriaScreen() {
   if (!d) {
     return (
       <SafeAreaView style={styles.container}>
+        <View style={{ padding: theme.spacing.lg }}><BotonVolver /></View>
         {error ? <Text style={[styles.error, { margin: 24 }]}>{error}</Text> : (
           <ActivityIndicator style={{ marginTop: 40 }} size="large" color={theme.colors.primary} />
         )}
@@ -70,6 +72,7 @@ export default function DashboardMateriaScreen() {
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView contentContainerStyle={styles.contenido}>
+        <BotonVolver etiqueta="Curso" />
         <Text style={styles.title}>{d.materia}</Text>
         <Text style={styles.subtitle}>{d.curso} · {d.area}</Text>
         <Text style={styles.detalle}>Docente a cargo de cargar la información: {d.docente_a_cargo ?? 'sin asignar'}</Text>
@@ -145,13 +148,13 @@ const styles = StyleSheet.create({
   tabla: { borderWidth: 1, borderColor: theme.colors.border, borderRadius: theme.radius.md, overflow: 'hidden', backgroundColor: theme.colors.surface },
   fila: { flexDirection: 'row', alignItems: 'center', paddingVertical: 8, paddingHorizontal: theme.spacing.sm, borderBottomWidth: 1, borderBottomColor: theme.colors.background },
   cabecera: { backgroundColor: theme.colors.background },
-  filaRoja: { backgroundColor: '#DC2626' },
+  filaRoja: { backgroundColor: '#FEE2E2' }, // adeuda trayectoria: rojo suave
   th: { flex: 1, fontSize: 11, fontWeight: '800', color: theme.colors.text, textAlign: 'center' },
   td: { flex: 1, fontSize: theme.typography.small, color: theme.colors.text, textAlign: 'center' },
   tdCentro: { flex: 1, alignItems: 'center' },
   nombre: { fontSize: theme.typography.small, fontWeight: '700', color: theme.colors.text },
   mini: { fontSize: 10, color: theme.colors.primary },
-  blanco: { color: 'white' },
+  blanco: { color: '#7F1D1D' },
   cuat: { width: 30, height: 26, borderRadius: 6, alignItems: 'center', justifyContent: 'center', borderWidth: 1.5 },
   cuatOk: { backgroundColor: theme.colors.success, borderColor: theme.colors.success },
   cuatNo: { backgroundColor: 'white', borderColor: theme.colors.border },
