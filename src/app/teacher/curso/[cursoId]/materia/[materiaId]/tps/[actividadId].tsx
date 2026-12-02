@@ -15,6 +15,9 @@ import {
   type EntregaAlumno,
 } from '../../../../../../../features/tps/tps.service';
 import type { EstadoEntrega } from '../../../../../../../lib/data/mock/types';
+import { generarHojasQr } from '../../../../../../../features/qr/qr.service';
+import { armarHtmlHojasQr } from '../../../../../../../features/qr/hojasQr';
+import { imprimirHtml } from '../../../../../../../features/qr/imprimir';
 
 const ESTILO_ESTADO: Record<EstadoEntrega, { fondo: string; texto: string }> = {
   pendiente: { fondo: '#FEE2E2', texto: 'Pendiente' },
@@ -45,6 +48,7 @@ export default function EntregasTpScreen() {
   const [ocupado, setOcupado] = useState<string | null>(null);
   const [eligiendoNota, setEligiendoNota] = useState<string | null>(null); // alumno al que se le está por aprobar
   const [error, setError] = useState<string | null>(null);
+  const [imprimiendo, setImprimiendo] = useState(false);
 
   const recargar = useCallback(async () => {
     setError(null);
@@ -80,6 +84,22 @@ export default function EntregasTpScreen() {
     }
   };
 
+  // Hojas QR (opcional, a elección del docente): una por alumno o 4 etiquetas por hoja.
+  const imprimirHojas = async (porHoja: 1 | 4) => {
+    if (imprimiendo) return;
+    setImprimiendo(true);
+    setError(null);
+    try {
+      const hojas = await generarHojasQr(actividadId);
+      if (hojas.length === 0) throw new Error('No hay alumnos con matrícula activa en este curso.');
+      await imprimirHtml(armarHtmlHojasQr(hojas, porHoja));
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'No se pudieron generar las hojas QR.');
+    } finally {
+      setImprimiendo(false);
+    }
+  };
+
   if (cargando) {
     return (
       <SafeAreaView style={styles.container}>
@@ -105,6 +125,22 @@ export default function EntregasTpScreen() {
             </Text>
             {!cargar && (
               <Text style={styles.consulta}>Solo consulta: las entregas las registra el docente a cargo.</Text>
+            )}
+            {cargar && (
+              <View style={styles.qrBox}>
+                <Text style={styles.qrTitulo}>Hojas QR para abrochar a cada TP (opcional)</Text>
+                {imprimiendo ? (
+                  <ActivityIndicator color={theme.colors.primary} />
+                ) : (
+                  <View style={styles.acciones}>
+                    <Boton titulo="🖨️ Una hoja por alumno" color={theme.colors.primary} onPress={() => imprimirHojas(1)} />
+                    <Boton titulo="🖨️ 4 etiquetas por hoja" color={theme.colors.primary} onPress={() => imprimirHojas(4)} />
+                  </View>
+                )}
+                <Text style={styles.detalle}>
+                  En el diálogo de impresión podés elegir la impresora o "Guardar como PDF".
+                </Text>
+              </View>
             )}
             {error && <Text style={styles.error}>{error}</Text>}
           </View>
@@ -207,6 +243,15 @@ const styles = StyleSheet.create({
   estadoTxt: { fontSize: theme.typography.small, fontWeight: '800', color: theme.colors.text },
   detalle: { fontSize: theme.typography.small, color: theme.colors.muted, marginTop: 4 },
   acciones: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6, marginTop: theme.spacing.sm },
+  qrBox: {
+    marginTop: theme.spacing.sm,
+    padding: theme.spacing.sm,
+    borderRadius: theme.radius.md,
+    borderWidth: 1,
+    borderColor: theme.colors.border,
+    backgroundColor: theme.colors.surface,
+  },
+  qrTitulo: { fontSize: theme.typography.small, fontWeight: '800', color: theme.colors.text },
   boton: { borderWidth: 1.5, borderRadius: 16, paddingHorizontal: 12, paddingVertical: 5, backgroundColor: 'white' },
   botonTxt: { fontWeight: '800', fontSize: theme.typography.small },
 });

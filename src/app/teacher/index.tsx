@@ -38,6 +38,10 @@ export default function TeacherHome() {
           <Text style={styles.materiaNombre}>📊 Consultar mi área</Text>
           <Text style={styles.area}>Cursos del área por turno, asistencia, cuatrimestres y trayectorias.</Text>
         </Card>
+        <Card onPress={() => router.push('/teacher/escanear')}>
+          <Text style={styles.materiaNombre}>📷 Escanear entregas de TPs</Text>
+          <Text style={styles.area}>Leer las hojas QR abrochadas a los trabajos prácticos.</Text>
+        </Card>
       </View>
 
       {isLoading ? (

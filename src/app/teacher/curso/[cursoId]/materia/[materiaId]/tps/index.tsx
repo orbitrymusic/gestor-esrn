@@ -87,6 +87,11 @@ export default function TpsScreen() {
             <Text style={styles.title}>Trabajos prácticos</Text>
             {!!titulo && <Text style={styles.subtitle}>{titulo}</Text>}
 
+            {cargar && (
+              <View style={{ marginTop: theme.spacing.sm }}>
+                <AppButton title="📷 Escanear entregas (QR)" variant="secondary" onPress={() => router.push('/teacher/escanear')} />
+              </View>
+            )}
             {cargar ? (
               <View style={styles.nuevo}>
                 <Text style={styles.label}>Nuevo trabajo práctico</Text>
