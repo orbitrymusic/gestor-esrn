@@ -4,12 +4,12 @@ import {
   Text,
   TextInput,
   StyleSheet,
-  SafeAreaView,
   Pressable,
   ActivityIndicator,
   KeyboardAvoidingView,
   Platform,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { useSession } from '../features/auth/session.provider';
 import { enviarRecuperacion } from '../features/auth/auth.service';
@@ -110,9 +110,9 @@ export default function LoginScreen() {
 
         <View style={styles.button}>
           {enviando ? (
-            <ActivityIndicator size="large" color={theme.colors.primary} />
+            <ActivityIndicator size="large" color={theme.colors.secondary} />
           ) : (
-            <AppButton title="Ingresar" onPress={handleLogin} />
+            <AppButton title="Ingresar" variant="secondary" onPress={handleLogin} />
           )}
         </View>
 
@@ -140,7 +140,7 @@ const styles = StyleSheet.create({
     maxWidth: 440,
     alignSelf: 'center',
   },
-  title: { fontSize: 30, fontWeight: '800', color: theme.colors.primary, textAlign: 'center' },
+  title: { fontSize: 30, fontWeight: '800', color: theme.colors.secondary, textAlign: 'center' },
   subtitle: {
     fontSize: theme.typography.body,
     color: theme.colors.muted,

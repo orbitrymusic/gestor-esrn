@@ -4,7 +4,8 @@
 //   Devuelto  → [Reentregó] [Aprobar]
 //   Aprobado  → nota; [Corregir] lo vuelve a "entregado"
 import React, { useCallback, useState } from 'react';
-import { View, Text, StyleSheet, SafeAreaView, FlatList, Pressable, ActivityIndicator } from 'react-native';
+import { View, Text, StyleSheet, FlatList, Pressable, ActivityIndicator } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { theme } from '../../../../../../../constants/theme';
 import { BotonVolver } from '../../../../../../../components/ui/BotonVolver';
@@ -116,9 +117,9 @@ export default function EntregasTpScreen() {
         data={filas}
         keyExtractor={(f) => f.fkAlumno}
         contentContainerStyle={styles.contenido}
+        ListFooterComponent={<BotonVolver etiqueta="Trabajos prácticos" />}
         ListHeaderComponent={
           <View style={{ marginBottom: theme.spacing.md }}>
-            <BotonVolver etiqueta="Trabajos prácticos" />
             <Text style={styles.title}>{nombreTp}</Text>
             <Text style={styles.subtitle}>
               {filas.length} alumnos · {adeudan} lo adeudan (pendiente o devuelto)

@@ -43,9 +43,10 @@ type Props = {
   onSalida: (fila: FilaAsistencia, claseId: string, hora?: string) => void;
   onInfo?: (fila: FilaAsistencia, claseId: string | null) => void; // sin onInfo no se muestra el botón
   onTps?: (titulo: string) => void; // sin onTps no se muestra el acceso a los TPs
+  pie?: React.ReactNode; // va al final de la lista (por ejemplo, el botón Volver)
 };
 
-export function AsistenciaLista({ cursoId, materiaId, fecha, modoAdmin, onSalida, onInfo, onTps }: Props) {
+export function AsistenciaLista({ cursoId, materiaId, fecha, modoAdmin, onSalida, onInfo, onTps, pie }: Props) {
   const [titulo, setTitulo] = useState('');
   const [clase, setClase] = useState<ClaseAbierta | null>(null);
   const [filas, setFilas] = useState<FilaAsistencia[]>([]);
@@ -171,6 +172,7 @@ export function AsistenciaLista({ cursoId, materiaId, fecha, modoAdmin, onSalida
         keyExtractor={(f) => f.fkAlumno}
         contentContainerStyle={styles.lista}
         ListEmptyComponent={<Text style={styles.vacio}>No hay alumnos matriculados en este curso.</Text>}
+        ListFooterComponent={pie ? <View>{pie}</View> : null}
         renderItem={({ item: f }) => {
           const deshabilitado = !puedeCargar || ocupado === f.fkAlumno;
           const sinPresente = !f.presente;

@@ -6,10 +6,10 @@ import {
   Text,
   TextInput,
   StyleSheet,
-  SafeAreaView,
   FlatList,
   ActivityIndicator,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { theme } from '../../../../../../../constants/theme';
 import { BotonVolver } from '../../../../../../../components/ui/BotonVolver';
@@ -81,9 +81,9 @@ export default function TpsScreen() {
         data={tps}
         keyExtractor={(t) => t.id}
         contentContainerStyle={styles.contenido}
+        ListFooterComponent={<BotonVolver etiqueta="Asistencia" />}
         ListHeaderComponent={
           <View>
-            <BotonVolver etiqueta="Asistencia" />
             <Text style={styles.title}>Trabajos prácticos</Text>
             {!!titulo && <Text style={styles.subtitle}>{titulo}</Text>}
 

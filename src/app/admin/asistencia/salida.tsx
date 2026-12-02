@@ -1,9 +1,9 @@
 // Admin · Motivo de una salida en una carga atrasada (con la hora escrita a mano).
 import React from 'react';
-import { Text, StyleSheet, SafeAreaView } from 'react-native';
+import { Text, StyleSheet } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { theme } from '../../../constants/theme';
-import { BotonVolver } from '../../../components/ui/BotonVolver';
 import { MotivoSalidaForm } from '../../../components/asistencia/MotivoSalidaForm';
 
 export default function SalidaAtrasadaScreen() {
@@ -17,7 +17,6 @@ export default function SalidaAtrasadaScreen() {
 
   return (
     <SafeAreaView style={styles.container}>
-      <BotonVolver />
       <Text style={styles.title}>{nombre}</Text>
       <MotivoSalidaForm
         claseId={clase}

@@ -1,10 +1,10 @@
 // Admin · Asistencia de una fecha pasada, con hora escrita a mano.
 import React from 'react';
-import { SafeAreaView, StyleSheet, View } from 'react-native';
+import { StyleSheet } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { theme } from '../../../../constants/theme';
 import { BotonVolver } from '../../../../components/ui/BotonVolver';
-import { AppButton } from '../../../../components/ui/AppButton';
 import { AsistenciaLista } from '../../../../components/asistencia/AsistenciaLista';
 
 export default function AsistenciaAtrasadaListaScreen() {
@@ -17,14 +17,12 @@ export default function AsistenciaAtrasadaListaScreen() {
 
   return (
     <SafeAreaView style={styles.container}>
-      <View style={styles.arriba}>
-        <BotonVolver etiqueta="Elegir curso y fecha" />
-      </View>
       <AsistenciaLista
         cursoId={cursoId}
         materiaId={materiaId}
         fecha={fecha}
         modoAdmin
+        pie={<BotonVolver etiqueta="elegir curso y fecha" />}
         onSalida={(f, claseId, hora) =>
           router.push({
             pathname: '/admin/asistencia/salida',
@@ -37,9 +35,6 @@ export default function AsistenciaAtrasadaListaScreen() {
           })
         }
       />
-      <View style={styles.footer}>
-        <AppButton title="Volver" variant="secondary" onPress={() => router.back()} />
-      </View>
     </SafeAreaView>
   );
 }

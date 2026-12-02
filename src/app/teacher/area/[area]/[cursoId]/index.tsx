@@ -1,11 +1,11 @@
 // Dashboard del curso para un área: asistencia promedio por materia, docentes a cargo,
 // y quién tiene el 1° cuatrimestre / el área aprobada (tabla de alumnos).
 import React, { useCallback, useState } from 'react';
-import { View, Text, StyleSheet, SafeAreaView, ScrollView, Pressable, ActivityIndicator } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, Pressable, ActivityIndicator } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { theme } from '../../../../../constants/theme';
 import { BotonVolver } from '../../../../../components/ui/BotonVolver';
-import { AppButton } from '../../../../../components/ui/AppButton';
 import { dashboardCurso, type DashboardCurso } from '../../../../../features/dashboards/dashboards.service';
 
 function Dato({ valor, etiqueta }: { valor: string; etiqueta: string }) {
@@ -38,10 +38,10 @@ export default function DashboardCursoScreen() {
   if (!d) {
     return (
       <SafeAreaView style={styles.container}>
-        <View style={{ padding: theme.spacing.lg }}><BotonVolver /></View>
         {error ? <Text style={[styles.error, { margin: 24 }]}>{error}</Text> : (
           <ActivityIndicator style={{ marginTop: 40 }} size="large" color={theme.colors.primary} />
         )}
+        <View style={{ padding: theme.spacing.lg }}><BotonVolver /></View>
       </SafeAreaView>
     );
   }
@@ -51,7 +51,6 @@ export default function DashboardCursoScreen() {
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView contentContainerStyle={styles.contenido}>
-        <BotonVolver etiqueta="Mi área" />
         <Text style={styles.title}>{d.curso}</Text>
         <Text style={styles.subtitle}>{d.area}</Text>
 
@@ -110,9 +109,7 @@ export default function DashboardCursoScreen() {
         </View>
         <Text style={styles.nota}>En rojo: adeuda trayectorias de años anteriores del área.</Text>
 
-        <View style={{ marginTop: theme.spacing.lg }}>
-          <AppButton title="Volver" variant="secondary" onPress={() => router.back()} />
-        </View>
+        <BotonVolver etiqueta="Mi área" />
       </ScrollView>
     </SafeAreaView>
   );

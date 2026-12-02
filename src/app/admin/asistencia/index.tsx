@@ -5,11 +5,11 @@ import {
   Text,
   TextInput,
   StyleSheet,
-  SafeAreaView,
   ScrollView,
   Pressable,
   ActivityIndicator,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { supabase } from '../../../lib/supabase/client';
 import { theme } from '../../../constants/theme';
@@ -121,7 +121,6 @@ export default function AsistenciaAtrasadaScreen() {
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView contentContainerStyle={styles.contenido}>
-        <BotonVolver etiqueta="Panel" />
         <Text style={styles.title}>Cargar asistencia atrasada</Text>
         <Text style={styles.subtitle}>
           Para pasar a la app las asistencias que se tomaron en papel. Las horas se escriben a mano en la
@@ -178,8 +177,7 @@ export default function AsistenciaAtrasadaScreen() {
 
         <View style={styles.botones}>
           <AppButton title="Abrir asistencia" onPress={abrir} />
-          <View style={{ height: theme.spacing.sm }} />
-          <AppButton title="Volver" variant="secondary" onPress={() => router.back()} />
+          <BotonVolver etiqueta="el panel" />
         </View>
       </ScrollView>
     </SafeAreaView>

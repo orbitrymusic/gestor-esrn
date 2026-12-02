@@ -1,11 +1,11 @@
 // Pantalla por Área: los cursos del área divididos en turno mañana y tarde.
 // Acceden todos los docentes del área (solo consulta).
 import React, { useCallback, useState } from 'react';
-import { View, Text, StyleSheet, SafeAreaView, ScrollView, Pressable, ActivityIndicator } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, Pressable, ActivityIndicator } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { theme } from '../../../constants/theme';
 import { BotonVolver } from '../../../components/ui/BotonVolver';
-import { AppButton } from '../../../components/ui/AppButton';
 import { areasDelDocente, cursosDelArea, type CursoArea } from '../../../features/dashboards/dashboards.service';
 
 export default function AreaScreen() {
@@ -73,7 +73,6 @@ export default function AreaScreen() {
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView contentContainerStyle={styles.contenido}>
-        <BotonVolver etiqueta="Mis materias" />
         <Text style={styles.title}>Mi área</Text>
         {areas.length > 1 && (
           <View style={styles.chips}>
@@ -96,9 +95,7 @@ export default function AreaScreen() {
           </>
         )}
 
-        <View style={{ marginTop: theme.spacing.lg }}>
-          <AppButton title="Volver" variant="secondary" onPress={() => router.back()} />
-        </View>
+        <BotonVolver etiqueta="Mis materias" />
       </ScrollView>
     </SafeAreaView>
   );

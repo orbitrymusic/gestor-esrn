@@ -1,9 +1,9 @@
 import React, { useCallback, useState } from 'react';
-import { View, Text, StyleSheet, SafeAreaView, ScrollView, ActivityIndicator } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, ActivityIndicator } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { theme } from '../../../../../../../constants/theme';
 import { BotonVolver } from '../../../../../../../components/ui/BotonVolver';
-import { AppButton } from '../../../../../../../components/ui/AppButton';
 import { MotivoSalidaForm } from '../../../../../../../components/asistencia/MotivoSalidaForm';
 import { FichaAlumnoVista } from '../../../../../../../components/alumnos/FichaAlumnoVista';
 import { obtenerFicha, type FichaAlumno } from '../../../../../../../features/alumnos/ficha.service';
@@ -40,7 +40,6 @@ export default function AlumnoScreen() {
     return (
       <SafeAreaView style={styles.container}>
         <View style={styles.contenido}>
-          <BotonVolver />
           <Text style={styles.title}>{nombre}</Text>
           <MotivoSalidaForm
             claseId={clase}
@@ -56,14 +55,11 @@ export default function AlumnoScreen() {
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView contentContainerStyle={styles.contenido}>
-        <BotonVolver />
         <Text style={styles.title}>{nombre}</Text>
         {error && <Text style={styles.error}>{error}</Text>}
         {!ficha && !error && <ActivityIndicator style={{ marginTop: 30 }} size="large" color={theme.colors.primary} />}
         {ficha && <FichaAlumnoVista ficha={ficha} />}
-        <View style={styles.botones}>
-          <AppButton title="Volver" variant="secondary" onPress={() => router.back()} />
-        </View>
+        <BotonVolver etiqueta="Asistencia" />
       </ScrollView>
     </SafeAreaView>
   );

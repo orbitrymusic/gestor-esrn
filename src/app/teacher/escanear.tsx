@@ -2,7 +2,8 @@
 // la entrega queda registrada (hora del servidor). Sirve para cualquier TP de las
 // materias que tiene a cargo; la base rechaza el resto.
 import React, { useRef, useState } from 'react';
-import { View, Text, StyleSheet, SafeAreaView, ScrollView, Platform } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, Platform } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { CameraView, useCameraPermissions, type BarcodeScanningResult } from 'expo-camera';
 import { theme } from '../../constants/theme';
 import { BotonVolver } from '../../components/ui/BotonVolver';
@@ -81,7 +82,6 @@ export default function EscanearScreen() {
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView contentContainerStyle={styles.contenido}>
-        <BotonVolver etiqueta="Mis materias" />
         <Text style={styles.title}>Escanear entregas</Text>
         <Text style={styles.subtitle}>
           Apuntá la cámara al QR de la hoja abrochada al trabajo práctico. Cada TP escaneado queda como entregado.
@@ -102,6 +102,7 @@ export default function EscanearScreen() {
             <Text style={styles.regDetalle}>{r.detalle}</Text>
           </View>
         ))}
+        <BotonVolver />
       </ScrollView>
     </SafeAreaView>
   );

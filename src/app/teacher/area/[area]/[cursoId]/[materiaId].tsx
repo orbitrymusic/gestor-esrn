@@ -2,11 +2,11 @@
 // cuatrimestres y trayectorias anteriores adeudadas. El docente a cargo marca acá
 // los cuatrimestres aprobados. Tocando un alumno se abre su ficha.
 import React, { useCallback, useState } from 'react';
-import { View, Text, StyleSheet, SafeAreaView, ScrollView, Pressable, ActivityIndicator } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, Pressable, ActivityIndicator } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { theme } from '../../../../../constants/theme';
 import { BotonVolver } from '../../../../../components/ui/BotonVolver';
-import { AppButton } from '../../../../../components/ui/AppButton';
 import {
   dashboardMateria,
   marcarCuatrimestre,
@@ -51,10 +51,10 @@ export default function DashboardMateriaScreen() {
   if (!d) {
     return (
       <SafeAreaView style={styles.container}>
-        <View style={{ padding: theme.spacing.lg }}><BotonVolver /></View>
         {error ? <Text style={[styles.error, { margin: 24 }]}>{error}</Text> : (
           <ActivityIndicator style={{ marginTop: 40 }} size="large" color={theme.colors.primary} />
         )}
+        <View style={{ padding: theme.spacing.lg }}><BotonVolver /></View>
       </SafeAreaView>
     );
   }
@@ -72,7 +72,6 @@ export default function DashboardMateriaScreen() {
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView contentContainerStyle={styles.contenido}>
-        <BotonVolver etiqueta="Curso" />
         <Text style={styles.title}>{d.materia}</Text>
         <Text style={styles.subtitle}>{d.curso} · {d.area}</Text>
         <Text style={styles.detalle}>Docente a cargo de cargar la información: {d.docente_a_cargo ?? 'sin asignar'}</Text>
@@ -128,9 +127,7 @@ export default function DashboardMateriaScreen() {
         </View>
         <Text style={styles.nota}>En rojo: adeuda trayectorias de años anteriores del área.</Text>
 
-        <View style={{ marginTop: theme.spacing.lg }}>
-          <AppButton title="Volver" variant="secondary" onPress={() => router.back()} />
-        </View>
+        <BotonVolver etiqueta="el curso" />
       </ScrollView>
     </SafeAreaView>
   );
