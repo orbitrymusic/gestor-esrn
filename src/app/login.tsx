@@ -140,7 +140,7 @@ const styles = StyleSheet.create({
     maxWidth: 440,
     alignSelf: 'center',
   },
-  title: { fontSize: 30, fontWeight: '800', color: theme.colors.primary, textAlign: 'center' },
+  title: { fontSize: 30, fontWeight: '800', color: theme.colors.secondary, textAlign: 'center' },
   subtitle: {
     fontSize: theme.typography.body,
     color: theme.colors.muted,
